@@ -15,6 +15,7 @@ import { Select } from "../src/web/Select";
 import { Input } from "../src/web/Input";
 import { Alert } from "../src/web/Alert";
 import { Switch } from "../src/web/Switch";
+import { DATA_TABLE_CSS } from "../src/web/data-table-css";
 import { AdminPageHeader } from "../src/web/AdminPageHeader";
 import { FIELD_HEIGHT, FONT_TITLE, FONT_UI, MONO, TITLE_WEIGHT } from "../src/web/theme";
 import { clpGateOk, clpRegistry } from "./fixtures/clp-admin";
@@ -217,7 +218,7 @@ describe("police d'interface sur les jetons du thème", () => {
   it("règle : la police à chasse fixe (MONO) n'est plus lue par le chrome d'admin ; typography.fontDisplay reste dans theme.ts", () => {
     const web = resolve(dirname(fileURLToPath(import.meta.url)), "../src/web");
     const files = readdirSync(web).filter(f => /\.tsx?$/.test(f));
-    const chrome = ["controls.tsx", "AdminSidebar.tsx", "AdminTopbar.tsx", "AdminSearchTrigger.tsx", "AdminCommandPalette.tsx", "AdminBreadcrumbs.tsx", "AdminPageHeader.tsx", "Select.tsx", "SearchableSelect.tsx", "Drawer.tsx", "Alert.tsx", "Pagination.tsx", "ConfirmDialog.tsx", "FloatingTooltip.tsx"];
+    const chrome = ["controls.tsx", "AdminSidebar.tsx", "AdminTopbar.tsx", "AdminSearchTrigger.tsx", "AdminCommandPalette.tsx", "AdminBreadcrumbs.tsx", "AdminPageHeader.tsx", "Select.tsx", "SearchableSelect.tsx", "Drawer.tsx", "Alert.tsx", "Pagination.tsx", "ConfirmDialog.tsx", "FloatingTooltip.tsx", "clp-text.ts"];
     for (const f of chrome) expect(readFileSync(resolve(web, f), "utf8"), f).not.toMatch(/\bMONO\b/);
     const direct = files.filter(f => f !== "theme.ts" && readFileSync(resolve(web, f), "utf8").includes("typography.fontDisplay"));
     expect(direct).toEqual([]);
@@ -254,5 +255,14 @@ describe("Switch : libellé dans la zone cliquable", () => {
     await show(createElement(Switch, { checked: true, onChange: vi.fn(), label: "Actif" }));
     expect(host.querySelector("label.omni-switch")?.getAttribute("aria-label")).toBe("Actif");
     expect(host.querySelector(".omni-switch-row")).toBeNull();
+  });
+});
+
+describe("tableau : colonne masquée sur téléphone", () => {
+  it("`hideOnMobile` l'emporte sur l'affichage en flex des cellules étiquetées (sinon la carte garde toutes les lignes)", () => {
+    const css = DATA_TABLE_CSS;
+    expect(css).toContain(".omni-dt-cell[data-label]{display:flex");
+    // (0,3,0) contre (0,2,0) : le masquage gagne quel que soit l'ordre
+    expect(css).toContain(".omni-dt-cell.omni-dt-hide-sm[data-label]{display:none}");
   });
 });

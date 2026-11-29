@@ -14,6 +14,7 @@ export const DATA_TABLE_CSS = `
 @media (max-width:640px){
 .omni-dt{display:flex;flex-direction:column;row-gap:6px;min-width:0}
 .omni-dt-head,.omni-dt-hide-sm{display:none}
+.omni-dt-cell.omni-dt-hide-sm[data-label]{display:none}
 .omni-dt-row{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:0.75rem}
 .omni-dt-cell[data-label]{display:flex;justify-content:space-between;gap:12px;text-align:right!important}
 .omni-dt-cell[data-label]::before{content:attr(data-label);color:${DIM};font-size:0.6875rem;letter-spacing:0.1em;text-transform:uppercase;flex-shrink:0}
