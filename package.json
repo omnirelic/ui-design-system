@@ -1,6 +1,6 @@
 {
   "name": "@omnirelic/ui-design-system",
-  "version": "0.3.0-alpha.15",
+  "version": "0.3.0-alpha.16",
   "type": "module",
   "description": "Identité visuelle omnirelic — tokens + composants React (web + React Native) consommés par tous les providers du réseau.",
   "main": "./dist/index.js",
@@ -83,7 +83,7 @@
       "default": "./dist/native/index.js"
     }
   },
-  "sideEffects": false,
+  "sideEffects": ["./dist/web/AdminSearchTrigger.js", "./dist/web/RadioGroup.js", "./dist/web/Select.js", "./dist/web/Skeleton.js", "./dist/web/Spinner.js", "./dist/web/Switch.js", "./dist/web/admin-shell-css.js", "./dist/web/controls.js", "./dist/web/data-table-css.js", "./dist/web/entity-css.js", "./dist/web/file-drop-css.js", "./dist/web/image-viewer-css.js", "./dist/web/phone-css.js", "./dist/web/voice-css.js"],
   "files": ["dist"],
   "publishConfig": { "registry": "https://npm.pkg.github.com" },
   "repository": { "type": "git", "url": "https://github.com/omnirelic/ui-design-system.git" },

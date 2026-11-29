@@ -1,5 +1,6 @@
 // Garde-fou de poids : importer UNE icône ne doit jamais embarquer le registre complet (régression vitrine BW : 57 ko → 762 ko).
 import { build } from "esbuild";
+import { readFileSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -18,6 +19,24 @@ async function bundle(code: string) {
   const phosphorBytes = Object.entries(out.inputs).filter(([f]) => phosphor.includes(f)).reduce((n, [, v]) => n + v.bytesInOutput, 0);
   return { bytes: out.bytes, phosphorBytes, phosphorModules: phosphor.length };
 }
+
+describe("sideEffects : les modules qui injectent leur feuille de style ne sont jamais élagués", () => {
+  const web = resolve(root, "src/web");
+  const injecting = () => readdirSync(web).filter((f) => /\.tsx?$/.test(f) && !f.endsWith(".d.ts") && readFileSync(resolve(web, f), "utf8").includes("document.head")).map((f) => `./dist/web/${f.replace(/\.tsx?$/, "")}.js`).sort();
+  it("tout module qui écrit dans document.head est déclaré dans package.json (sinon le bundle de l'hôte perd le CSS de la coque, du tableau, des champs)", () => {
+    const declared = (JSON.parse(readFileSync(resolve(root, "package.json"), "utf8")) as { sideEffects: boolean | string[] }).sideEffects;
+    expect(Array.isArray(declared)).toBe(true);
+    expect(injecting().filter((m) => !(declared as string[]).includes(m))).toEqual([]);
+  });
+
+  it("construit comme un hôte : la coque d'admin garde sa feuille de style dans le bundle", async () => {
+    const r = await build({
+      stdin: { contents: `import { AdminLayout } from "./src/web/entry-admin-shell"; console.log(AdminLayout);`, resolveDir: root, loader: "ts" },
+      bundle: true, minify: true, write: false, format: "esm", logLevel: "silent", packages: "external",
+    });
+    expect(r.outputFiles[0]?.text ?? "").toContain("omni-shell-root");
+  });
+});
 
 describe("poids du bundle : l'icône légère ne tire que le glyphe importé", () => {
   it("/icon + un glyphe Phosphor : moins de 25 ko", async () => {
