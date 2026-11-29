@@ -61,14 +61,21 @@ describe("thèmes : jeux de jetons", () => {
   });
 
   it("contrastes lisibles : texte 4,5:1, secondaire 4,5:1, texte sur accent 4,5:1, secondaire discret 3:1", () => {
-    // Le clair de cuisines.cm reprend ses valeurs actuelles (blanc sur #008f3f = 4,2:1) : seuil 4 pour lui, 4,5 pour le reste.
-    for (const [v, min] of [[THEMES.blackwalker.dark, 4.5], [THEMES.blackwalker.light, 4.5], [THEMES.cuisines.dark, 4.5], [THEMES.cuisines.light, 4]] as const) {
+    // L'accent clair de cuisines (#00803a, 5,06:1 avec du blanc) remplace l'ancien #008f3f (4,2:1, sous le seuil AA).
+    for (const [v, min] of [[THEMES.blackwalker.dark, 4.5], [THEMES.blackwalker.light, 4.5], [THEMES.cuisines.dark, 4.5], [THEMES.cuisines.light, 4.5]] as const) {
       const t = v.tokens as Record<string, string>;
       expect(contrastRatio(t.txt!, t.bg!)).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(t.dim!, t.bg!)).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(t["on-accent"]!, t.accent!)).toBeGreaterThanOrEqual(min);
       expect(contrastRatio(t.dim2!, t.bg!)).toBeGreaterThanOrEqual(3);
     }
+  });
+
+  it("cuisines clair : un jeton success propre (la coche blanche de « Payé » tient 3:1, pas la menthe par défaut)", () => {
+    const t = THEMES.cuisines.light.tokens as Record<string, string>;
+    expect(t.success).toBeDefined();
+    expect(contrastRatio(t["on-accent"]!, t.success!)).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(t.accent!, "#ffffff")).toBeGreaterThanOrEqual(4.5);
   });
 
   it("themeCss pose le thème sur data-theme, le clair sur data-mode", () => {
