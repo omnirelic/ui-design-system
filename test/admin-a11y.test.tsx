@@ -14,6 +14,7 @@ import { AdminViewHost } from "../src/web/AdminViewHost";
 import { Select } from "../src/web/Select";
 import { Input } from "../src/web/Input";
 import { Alert } from "../src/web/Alert";
+import { Switch } from "../src/web/Switch";
 import { AdminPageHeader } from "../src/web/AdminPageHeader";
 import { FIELD_HEIGHT, FONT_TITLE, FONT_UI, MONO, TITLE_WEIGHT } from "../src/web/theme";
 import { clpGateOk, clpRegistry } from "./fixtures/clp-admin";
@@ -234,5 +235,24 @@ describe("hauteur de champ posée par le thème", () => {
     expect(normal.style.minHeight).toContain("--o-field-height");
     expect(small.style.minHeight).toBe("");
     expect(host.querySelector<HTMLElement>("input")!.parentElement!.style.minHeight).toContain("--o-field-height");
+  });
+});
+
+describe("Switch : libellé dans la zone cliquable", () => {
+  it("avec `text`, cliquer le texte bascule, le texte nomme le champ, la zone fait 44 px de haut", async () => {
+    const onChange = vi.fn();
+    await show(createElement(Switch, { checked: false, onChange, text: "Disponible" }));
+    const input = host.querySelector<HTMLInputElement>('input[role="switch"]')!;
+    const label = input.closest("label")!;
+    expect(label.textContent).toBe("Disponible");
+    expect(label.querySelector("label")).toBeNull();
+    await act(async () => { (label.querySelectorAll("span")[label.querySelectorAll("span").length - 1] as HTMLElement).click(); });
+    expect(onChange).toHaveBeenCalledWith(true);
+    expect(document.getElementById("omni-switch")?.textContent).toContain("min-height:44px");
+  });
+  it("sans `text` : rendu historique (piste seule nommée par aria-label)", async () => {
+    await show(createElement(Switch, { checked: true, onChange: vi.fn(), label: "Actif" }));
+    expect(host.querySelector("label.omni-switch")?.getAttribute("aria-label")).toBe("Actif");
+    expect(host.querySelector(".omni-switch-row")).toBeNull();
   });
 });
