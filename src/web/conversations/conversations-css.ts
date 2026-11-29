@@ -1,5 +1,5 @@
 // Feuille des conversations (liste de fils, fil de messages, composeur, panneau client, sélecteur de canal de réponse), classes `omni-cv-*`. Couleurs = jetons du thème,
-// cibles de 44 px, mobile d'abord : un seul volet à la fois sous 900 px, le panneau client en repli sous 1100 px. Posée une fois dans <head> au chargement du module.
+// cibles de 44 px, mobile d'abord : un seul volet à la fois sous 900 px, le panneau client en troisième colonne seulement si le CADRE fait 1100 px (liste 360 + fil 440 + panneau 300), sinon il passe au-dessus du fil : la largeur du cadre, pas celle de la fenêtre (le menu de gauche en prend une part). Posée une fois dans <head> au chargement du module.
 import { ACCENT, BG, BG2, BORDER, BORDER_STRONG, CARD, CARD_ELEVATED, DIM, FONT_TITLE, FONT_UI, ON_ACCENT, TXT } from "../theme";
 import { toneColor } from "../pastille-model";
 
@@ -7,7 +7,7 @@ const OK = toneColor("success"), WARN = toneColor("warning"), BAD = toneColor("d
 const mix = (c: string, pct: number) => `color-mix(in srgb, ${c} ${pct}%, transparent)`;
 
 export const CONVERSATIONS_CSS = `
-.omni-cv{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);height:100%;min-height:0;background:${BG};color:${TXT};font-family:${FONT_UI};border:1px solid ${BORDER};border-radius:var(--o-radius-lg,12px);overflow:hidden}
+.omni-cv{container:omni-cv/inline-size;display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);height:100%;min-height:0;background:${BG};color:${TXT};font-family:${FONT_UI};border:1px solid ${BORDER};border-radius:var(--o-radius-lg,12px);overflow:hidden}
 @media (max-width:899px){.omni-cv{grid-template-columns:minmax(0,1fr)}.omni-cv[data-open="list"] .omni-cv-thread{display:none}.omni-cv[data-open="thread"] .omni-cv-list{display:none}}
 .omni-cv :focus-visible{outline:2px solid ${ACCENT};outline-offset:2px}
 .omni-cv-list{display:flex;flex-direction:column;min-width:0;min-height:0;background:${BG2};border-right:1px solid ${BORDER}}
@@ -42,12 +42,12 @@ export const CONVERSATIONS_CSS = `
 .omni-cv-thread{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"head" "body";min-width:0;min-height:0}
 .omni-cv-thread[data-panel]{grid-template-columns:minmax(0,1fr) 300px}
 .omni-cv-thread[data-panel]{grid-template-areas:"head head" "body side"}
-@media (max-width:1099px){.omni-cv-thread[data-panel]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"head" "side" "body"}.omni-cv-thread[data-panel="closed"] .omni-cv-side{display:none}}
+@container omni-cv (max-width:1099px){.omni-cv-thread[data-panel]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"head" "side" "body"}.omni-cv-thread[data-panel="closed"] .omni-cv-side{display:none}}
 .omni-cv-head{grid-area:head;display:flex;align-items:center;gap:8px;min-height:60px;padding:8px 14px;border-bottom:1px solid ${BORDER};background:${BG2}}
 .omni-cv-title{margin:0;flex:1;min-width:0;font-family:${FONT_TITLE};font-size:1.375rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .omni-cv-back,.omni-cv-sidebtn{min-height:44px}
 @media (min-width:900px){.omni-cv-back{display:none}}
-@media (min-width:1100px){.omni-cv-sidebtn{display:none}}
+@container omni-cv (min-width:1100px){.omni-cv-sidebtn{display:none}}
 .omni-cv-body{grid-area:body;display:flex;flex-direction:column;min-width:0;min-height:0}
 .omni-cv-flow{flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:6px}
 .omni-cv-day{align-self:center;padding:2px 10px;border-radius:999px;background:${CARD};color:${DIM};font-size:.8125rem;margin:8px 0}
@@ -73,7 +73,7 @@ export const CONVERSATIONS_CSS = `
 .omni-cv-viapop .omni-cv-grow{flex:1}
 .omni-cv-tag{font-size:.75rem;color:${DIM}}
 .omni-cv-side{grid-area:side;min-width:0;overflow-y:auto;padding:14px;border-left:1px solid ${BORDER};background:${BG2};display:flex;flex-direction:column;gap:14px}
-@media (max-width:1099px){.omni-cv-side{border-left:0;border-bottom:1px solid ${BORDER};max-height:40dvh}}
+@container omni-cv (max-width:1099px){.omni-cv-side{border-left:0;border-bottom:1px solid ${BORDER};max-height:40dvh}}
 .omni-cv-side h3{margin:0 0 6px;font-family:${FONT_TITLE};font-size:.8125rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:${DIM}}
 .omni-cv-who{display:flex;align-items:center;gap:12px}
 .omni-cv-who b{font-size:1.0625rem}
