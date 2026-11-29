@@ -5,7 +5,7 @@
 // "primary" avec la couleur sémantique danger plutôt que l'accent marque.
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Reactive } from "./Reactive";
-import { ACCENT, BORDER, CARD, DIM, FONT } from "./theme";
+import { ACCENT, ACCENT_END, BORDER, CARD, DIM, FONT, ON_TONE_DEEP } from "./theme";
 import { semantic, radius } from "../tokens";
 
 export type ButtonVariant = "primary" | "ghost" | "danger" | "icon";
@@ -55,7 +55,7 @@ export function Button({ variant = "primary", size = "md", loading, disabled, st
     <Reactive
       variant="primary"
       disabled={disabled || loading}
-      style={{ ...base, background: variant === "danger" ? "rgba(244,63,94,.12)" : `linear-gradient(135deg, ${fill}, #22b8a0)`, color: variant === "danger" ? semantic.danger : "#04211c", ...style }}
+      style={{ ...base, background: variant === "danger" ? "rgba(244,63,94,.12)" : `linear-gradient(135deg, ${fill}, ${ACCENT_END})`, color: variant === "danger" ? semantic.danger : ON_TONE_DEEP, ...style }}
       {...rest}
     >
       {loading ? "…" : children}

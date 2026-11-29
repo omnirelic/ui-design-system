@@ -1,6 +1,7 @@
 // Tokens : introspectés depuis les objets réels, jamais recopiés.
 import { alpha, colors, fontSize, radius, semantic, shades, spacing, typography } from "../tokens";
-import { ACCENT, ACCENT_LIGHT, BG, BG2, BORDER, CARD, DIM, DIM2, FONT, MONO, TXT, rem } from "../web/theme";
+import { THEMES, THEME_TOKEN_NAMES, themeCss, themeVars } from "../themes";
+import { ACCENT, ACCENT_END, ACCENT_LIGHT, ON_TONE_DEEP, BG, BG2, BORDER, BORDER_STRONG, CARD, CARD_ELEVATED, ON_ACCENT, DIM, DIM2, FONT, MONO, TXT, rem } from "../web/theme";
 import { useIsDesktop } from "../web/hooks";
 import { Text, type TextVariant } from "../web/Text";
 import { SwatchList } from "./live";
@@ -65,6 +66,15 @@ export const TOKENS_ENTRIES: CatalogEntrySourceInterface[] = [
   cssToken("BORDER", BORDER),
   cssToken("ACCENT", ACCENT),
   cssToken("ACCENT_LIGHT", ACCENT_LIGHT),
+  cssToken("CARD_ELEVATED", CARD_ELEVATED),
+  cssToken("BORDER_STRONG", BORDER_STRONG),
+  cssToken("ON_ACCENT", ON_ACCENT),
+  cssToken("ACCENT_END", ACCENT_END),
+  cssToken("ON_TONE_DEEP", ON_TONE_DEEP),
+  { name: "THEME_TOKEN_NAMES", group: "tokens", kind: "constant", examples: () => [{ call: "THEME_TOKEN_NAMES.length", result: String(THEME_TOKEN_NAMES.length) }] },
+  colorToken("THEMES", Object.fromEntries(Object.entries(THEMES).flatMap(([id, t]) => [[`${id} · bg`, t.dark.tokens.bg ?? ""], [`${id} · accent`, t.dark.tokens.accent ?? ""], [`${id} · card`, t.dark.tokens.card ?? ""]]))),
+  { name: "themeVars", group: "tokens", kind: "function", examples: () => [{ call: 'themeVars(THEMES.blackwalker.dark)["--o-accent"]', result: themeVars(THEMES.blackwalker.dark)["--o-accent"] ?? "" }] },
+  { name: "themeCss", group: "tokens", kind: "function", examples: () => [{ call: "themeCss(THEMES.blackwalker).split('\\n').length", result: String(themeCss(THEMES.blackwalker).split("\n").length) }] },
   { name: "MONO", group: "tokens", kind: "constant", render: () => <span style={{ fontFamily: MONO, fontSize: 18 }}>0123456789 · #0736</span> },
   {
     name: "Text",

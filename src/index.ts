@@ -10,4 +10,5 @@
 //   doit jamais tirer react-native/react-native-svg/expo-* en important la
 //   racine du package, et réciproquement.
 export * from "./tokens";
+export * from "./themes";
 export * from "./web";
