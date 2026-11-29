@@ -134,3 +134,9 @@ Repris de `web/src/admin/shell` (`registry.ts`, `hubs.ts`, `hub-groups.ts`, `nav
 Un thème est un jeu de valeurs pour les jetons `--o-*`, jamais un composant forké. `THEMES.cuisines` (vert, neutres de CLP) et `THEMES.blackwalker` (noir et blanc, valeurs de `blkwlkr/web/bw.css`, sombre et clair). `themeCss(THEMES.blackwalker)` rend la feuille `[data-theme="blackwalker"]` (+ `[data-mode="light"]`), à poser sur la racine de l'espace. Jetons ajoutés : `--o-card-elevated`, `--o-border-strong`, `--o-on-accent`, `--o-accent-end` (fin du dégradé du bouton plein), `--o-font-display`, `--o-font-body`, `--o-radius-lg`. Sans thème, chaque jeton retombe sur la valeur d'avant : aucun changement pour les espaces existants. `Button` et `Badge` lisent désormais ces jetons. En noir et blanc, le succès est blanc ; avertissement et erreur gardent leur teinte, toujours avec libellé ou icône.
 
 ![Thèmes blackwalker (sombre, clair) et cuisines](docs/screenshots/lot1-themes.png)
+
+## Champs et tuiles de l'admin (`Input`, `Textarea`, `FormField`, `Switch`, `RadioGroup`, `StatGrid`)
+
+Repris de la version améliorée de cuisines.cm (`ui/Input`, `ui/Textarea`, `ui/FormField`, `design-system/Switch`, `admin/ui/RadioGroup`, `admin/ui/StatGrid`), couleurs sur les jetons du thème. Une seule convention de focus (bordure d'accent + halo, rouge si erreur). Pas de pastille d'aide dans `FormField` (interface sobre). `Textarea` n'a pas encore la couche `backdrop` du composer de messagerie : reprise avec les conversations. Déjà dans le DS depuis les lots CLP : Drawer, DataTable, Pager, Select, Alert, ConfirmDialog, Skeleton, EmptyState et la coque d'admin (`/admin-shell`).
+
+![Champs sous blackwalker (sombre, clair) et cuisines](docs/screenshots/lot2-champs.png)

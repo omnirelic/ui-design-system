@@ -1,4 +1,10 @@
 import { Checkbox } from "../web/Checkbox";
+import { FormField } from "../web/FormField";
+import { Input } from "../web/Input";
+import { RadioGroup } from "../web/RadioGroup";
+import { StatCard, StatGrid } from "../web/StatGrid";
+import { Switch } from "../web/Switch";
+import { Textarea } from "../web/Textarea";
 import { Field, SelectInput, TextField, TextInput } from "../web/Field";
 import { PhoneField } from "../web/PhoneField";
 import { PhoneInput } from "../web/PhoneInput";
@@ -15,6 +21,49 @@ const OPTIONS = [
 ];
 
 export const CHAMPS_ENTRIES: CatalogEntrySourceInterface[] = [
+  {
+    name: "Input",
+    group: "champs",
+    kind: "component",
+    states: choices(["idle", "Repos"], ["error", "Erreur"], ["affixes", "Préfixe et suffixe"]),
+    render: (_v, state) => <Input defaultValue="15000" prefix={state === "affixes" ? "Prix" : undefined} suffix={state === "affixes" ? "F CFA" : undefined} error={state === "error" ? "Montant invalide" : undefined} />,
+  },
+  {
+    name: "Textarea",
+    group: "champs",
+    kind: "component",
+    states: choices(["idle", "Repos"], ["error", "Erreur"]),
+    render: (_v, state) => <Textarea defaultValue="Livraison devant l'hôtel" error={state === "error" ? "Trop long" : undefined} />,
+  },
+  {
+    name: "FormField",
+    group: "champs",
+    kind: "component",
+    render: () => (
+      <FormField label="Tarif de l'heure" required error="Obligatoire">
+        <Input defaultValue="" />
+      </FormField>
+    ),
+  },
+  {
+    name: "Switch",
+    group: "champs",
+    kind: "component",
+    states: choices(["on", "Activé"], ["off", "Désactivé"], ["disabled", "Verrouillé"]),
+    render: (_v, state) => <Switch checked={state !== "off"} onChange={noop} label="Visible" disabled={state === "disabled"} />,
+  },
+  {
+    name: "RadioGroup",
+    group: "champs",
+    kind: "component",
+    render: () => (
+      <Controlled initial="in">
+        {(v, set) => <RadioGroup ariaLabel="Zone" value={v as "in" | "out"} onChange={set} options={[{ value: "in", label: "Dans la ville" }, { value: "out", label: "Hors de la ville" }]} />}
+      </Controlled>
+    ),
+  },
+  { name: "StatCard", group: "champs", kind: "component", render: () => <StatCard label="Réservations" value={12} hint="aujourd'hui" /> },
+  { name: "StatGrid", group: "champs", kind: "component", wide: true, render: () => <StatGrid stats={[{ label: "Réservations", value: 12 }, { label: "À confirmer", value: 3, tone: "warning" }, { label: "Annulées", value: 1, tone: "danger" }]} /> },
   {
     name: "Field",
     group: "champs",
