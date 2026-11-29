@@ -10,7 +10,7 @@
 // suivre un changement de thème choisi plus haut dans l'arbre, sans prop
 // drilling. Reste spécifique à web/ (tokens.ts, lui, ne doit JAMAIS
 // utiliser var() — un futur client React Native ne le comprendrait pas).
-import { colors, alpha, typography, fontSize } from "../tokens";
+import { colors, alpha, shades, typography, fontSize } from "../tokens";
 
 // Conversion rem — SEULE cette couche web convertit les nombres bruts de
 // `fontSize` (tokens.ts) en unité CSS ; rem respecte le zoom/la taille de
@@ -31,4 +31,19 @@ export const DIM2 = `var(--o-dim2, ${colors.dim2})`;
 export const BORDER = `var(--o-border, ${colors.line})`;
 export const ACCENT = `var(--o-accent, ${colors.t1})`;
 export const ACCENT_LIGHT = `var(--o-accent-light, ${alpha.t1_22})`;
+/** Surface en avant-plan (carte sur carte) : sans thème, l'élevé du DS. */
+export const CARD_ELEVATED = `var(--o-card-elevated, ${shades.panelElevated})`;
+/** Bordure appuyée (champ actif, séparation forte) : sans thème, la bordure courante. */
+export const BORDER_STRONG = `var(--o-border-strong, var(--o-border, ${colors.line}))`;
+/** Texte posé sur l'accent : sans thème, le fond sombre du DS. */
+export const ON_ACCENT = `var(--o-on-accent, ${colors.bg})`;
+/** Fin du dégradé du bouton plein : sans thème, le vert d'eau du DS ; un thème sans dégradé pose la même valeur que l'accent. */
+export const ACCENT_END = `var(--o-accent-end, #22b8a0)`;
+/** Texte du bouton plein : sans thème, le vert très sombre du DS. */
+export const ON_TONE_DEEP = `var(--o-on-accent, #04211c)`;
 export const MONO = `${typography.fontDisplay}, monospace`;
+
+/** Police d'affichage (titres, gros chiffres) : sans thème, Space Grotesk. Le DS ne charge aucune police : l'hôte le fait. */
+export const FONT_DISPLAY = `var(--o-font-display, ${typography.fontDisplay}), monospace`;
+/** Police de texte : sans thème, celle héritée de l'hôte. */
+export const FONT_BODY = `var(--o-font-body, inherit)`;

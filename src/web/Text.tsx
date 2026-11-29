@@ -5,7 +5,7 @@
 // par `variant` (un style ponctuel reste possible via `style`, mais reste
 // l'exception, pas la règle).
 import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from "react";
-import { FONT, TXT, DIM, ACCENT, MONO } from "./theme";
+import { FONT, TXT, DIM, ACCENT, MONO, FONT_DISPLAY, FONT_BODY } from "./theme";
 
 export type TextVariant =
   | "caption" // eyebrow/meta en majuscules — ESPACE PARTENAIRE, OMNIRELIC
@@ -30,15 +30,15 @@ export type TextProps = {
 
 const VARIANT_STYLE: Record<TextVariant, CSSProperties> = {
   caption: { fontSize: FONT.caption, fontWeight: 600, letterSpacing: "0.2em", textTransform: "uppercase", color: DIM, fontFamily: MONO },
-  label: { fontSize: FONT.label, fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", color: DIM },
-  body: { fontSize: FONT.body, fontWeight: 500, color: DIM },
-  base: { fontSize: FONT.base, fontWeight: 700, color: TXT },
-  lg: { fontSize: FONT.lg, fontWeight: 800, color: TXT },
-  xl: { fontSize: FONT.xl, fontWeight: 800, color: TXT },
-  xxl: { fontSize: FONT.xxl, fontWeight: 800, color: TXT },
-  display1: { fontSize: FONT.display1, fontWeight: 800, color: TXT, fontFamily: MONO },
-  display2: { fontSize: FONT.display2, fontWeight: 800, color: TXT, fontFamily: MONO },
-  display3: { fontSize: FONT.display3, fontWeight: 800, color: TXT, fontFamily: MONO },
+  label: { fontSize: FONT.label, fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", color: DIM, fontFamily: FONT_BODY },
+  body: { fontSize: FONT.body, fontWeight: 500, color: DIM, fontFamily: FONT_BODY },
+  base: { fontSize: FONT.base, fontWeight: 700, color: TXT, fontFamily: FONT_BODY },
+  lg: { fontSize: FONT.lg, fontWeight: 800, color: TXT, fontFamily: FONT_BODY },
+  xl: { fontSize: FONT.xl, fontWeight: 800, color: TXT, fontFamily: FONT_BODY },
+  xxl: { fontSize: FONT.xxl, fontWeight: 800, color: TXT, fontFamily: FONT_BODY },
+  display1: { fontSize: FONT.display1, fontWeight: 800, color: TXT, fontFamily: FONT_DISPLAY },
+  display2: { fontSize: FONT.display2, fontWeight: 800, color: TXT, fontFamily: FONT_DISPLAY },
+  display3: { fontSize: FONT.display3, fontWeight: 800, color: TXT, fontFamily: FONT_DISPLAY },
   mono: { fontSize: FONT.base, fontWeight: 700, color: ACCENT, fontFamily: MONO },
 };
 

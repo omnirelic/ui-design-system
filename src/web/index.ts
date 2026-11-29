@@ -93,3 +93,19 @@ export { EmptyState } from "./EmptyState";
 export type { EmptyStateProps } from "./EmptyState";
 export { usePagination, PAGE_SIZES } from "./usePagination";
 export type { PaginationState } from "./usePagination";
+
+// Lot 2 de la spec admin DS / BW : champs et tuiles de la version améliorée de cuisines.cm (Input, Textarea, FormField, Switch, RadioGroup, StatGrid).
+export { Input } from "./Input";
+export type { InputProps } from "./Input";
+export { Textarea } from "./Textarea";
+export type { TextareaProps } from "./Textarea";
+export { FormField } from "./FormField";
+export { InfoTip } from "./InfoTip";
+export type { InfoTipProps } from "./InfoTip";
+export type { FormFieldProps } from "./FormField";
+export { Switch } from "./Switch";
+export type { SwitchProps } from "./Switch";
+export { RadioGroup } from "./RadioGroup";
+export type { RadioGroupProps, RadioOption } from "./RadioGroup";
+export { StatCard, StatGrid } from "./StatGrid";
+export type { Stat } from "./StatGrid";
