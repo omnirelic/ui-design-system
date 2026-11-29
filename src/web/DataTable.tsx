@@ -21,6 +21,12 @@ export interface DataTableColumn<T> {
   primary?: boolean;
   /** Masquée sur téléphone. */
   hideOnMobile?: boolean;
+  /**
+   * Carte téléphone compacte : les colonnes de même `line` (1, 2, 3…) se posent sur UNE ligne de la carte (flex enveloppant), quel que soit
+   * leur rang sur grand écran ; `label: false` retire l'étiquette de la cellule ; `end` la pousse à droite de sa ligne.
+   * Sans effet sur grand écran (l'ordre et la grille de bureau ne bougent pas).
+   */
+  mobile?: { line?: number; label?: boolean; end?: boolean };
 }
 
 export interface DataTableProps<T> {
@@ -54,10 +60,29 @@ function columnFloor(width: string | undefined): { track: string; px: number } {
   return { track: width, px: px ? Number(px[1]) : FLEX_FLOOR_PX };
 }
 
+const UNLINED_ORDER = 1000; // une cellule sans ligne, dans une carte compacte, passe après les lignes
+
+function renderCell<T>(c: DataTableColumn<T>, row: T) {
+  const labelled = !c.primary && c.mobile?.label !== false && typeof c.header === "string" && !!c.header;
+  const line = c.mobile?.line;
+  const style = { textAlign: c.align, ...(line !== undefined ? { "--m-order": line * 2 } : c.primary ? {} : { "--m-order": UNLINED_ORDER }) } as CSSProperties;
+  return (
+    <div
+      role="cell" key={c.key} data-label={labelled ? (c.header as string) : undefined}
+      className={`omni-dt-cell${c.primary ? " omni-dt-primary" : ""}${c.hideOnMobile ? " omni-dt-hide-sm" : ""}${c.mobile?.end ? " omni-dt-m-end" : ""}`}
+      style={style}
+    >
+      {c.render(row)}
+    </div>
+  );
+}
+
 export function DataTable<T>({ columns, rows, rowKey, onRowClick, selectedKey, emptyTitle = "Aucun résultat", emptyHint, pageSize, resetKey, renderExpanded, isHighlighted }: DataTableProps<T>) {
   const pagination = usePagination(rows, { pageSize: pageSize ?? Math.max(rows.length, 1), resetKey });
   const visible = pageSize ? pagination.pageItems : rows;
   if (rows.length === 0) return <EmptyState title={emptyTitle} hint={emptyHint} />;
+  const lineBreaks = [...new Set(columns.flatMap(c => (c.mobile?.line !== undefined ? [c.mobile.line] : [])))].sort((a, b) => a - b).slice(0, -1); // un saut entre deux lignes, jamais après la dernière
+  const lined = lineBreaks.length > 0 || columns.some(c => c.mobile?.line !== undefined);
   const floors = columns.map(c => columnFloor(c.width));
   const template = floors.map(f => f.track).join(" ");
   const minWidth = floors.reduce((n, f) => n + f.px, 0) + 12 * (columns.length - 1) + 30;
@@ -81,21 +106,14 @@ export function DataTable<T>({ columns, rows, rowKey, onRowClick, selectedKey, e
           <Fragment key={key}>
           <div
             role="row"
-            className={`omni-dt-row${onRowClick ? " omni-dt-clickable" : ""}`}
+            className={`omni-dt-row${lined ? " omni-dt-lined" : ""}${onRowClick ? " omni-dt-clickable" : ""}`}
             style={{ background: selected ? tint(ACCENT, 8) : CARD, borderColor: selected ? ACCENT : BORDER }}
             tabIndex={onRowClick ? 0 : undefined}
             onClick={onRowClick ? () => onRowClick(row) : undefined}
             onKeyDown={onRowClick ? e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onRowClick(row); } } : undefined}
           >
-            {columns.map(c => (
-              <div
-                role="cell" key={c.key} data-label={c.primary || typeof c.header !== "string" || !c.header ? undefined : c.header}
-                className={`omni-dt-cell${c.primary ? " omni-dt-primary" : ""}${c.hideOnMobile ? " omni-dt-hide-sm" : ""}`}
-                style={{ textAlign: c.align }}
-              >
-                {c.render(row)}
-              </div>
-            ))}
+            {columns.map(c => renderCell(c, row))}
+            {lineBreaks.map(n => <div key={`br-${n}`} aria-hidden className="omni-dt-br" style={{ "--m-order": n * 2 + 1 } as CSSProperties} />)}
           </div>
           {expanded ? <div className="omni-dt-expanded">{expanded}</div> : null}
           </Fragment>

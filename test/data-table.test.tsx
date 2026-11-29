@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, createElement, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { DataTable, type DataTableColumn } from "../src/web/DataTable";
+import { DATA_TABLE_CSS } from "../src/web/data-table-css";
 import { EmptyState } from "../src/web/EmptyState";
 import { PAGE_SIZES, usePagination, type PaginationState } from "../src/web/usePagination";
 import { Pager } from "../src/web/Pager";
@@ -260,5 +261,56 @@ describe("méta-spec : sources du lot 3", () => {
     const src = read(f).replace(/\/\/.*$/gm, "");
     expect(src).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(src).not.toMatch(/\p{Extended_Pictographic}/u);
+  });
+});
+
+// Carte téléphone compacte (verdict de Nadia, blkwlkr/web#33 : 184 px pour 5 lignes étiquetées, cible ~110 px) : les colonnes de même `mobile.line` se posent
+// sur UNE ligne de la carte, sans étiquette (`mobile.label: false`), `mobile.end` poussant la cellule à droite. Le rendu grand écran ne change pas (ordre du DOM intact).
+describe("DataTable : carte téléphone compacte (mobile.line)", () => {
+  const cols: DataTableColumn<Row>[] = [
+    { key: "name", header: "Nom", render: r => r.name, primary: true, mobile: { line: 1, label: false } },
+    { key: "a", header: "Début", render: r => `a${r.qty}`, mobile: { line: 2, label: false } },
+    { key: "mid", header: "Quartier", render: () => "q", hideOnMobile: true },
+    { key: "t", header: "Montant", render: r => r.qty, align: "right", mobile: { line: 1, label: false, end: true } },
+    { key: "p", header: "Étape", render: () => "p", mobile: { line: 3, label: false } },
+    { key: "solo", header: "Paiement", render: () => "s" },
+  ];
+  const row = () => host.querySelectorAll('[role="row"]')[1] as HTMLElement;
+  const cell = (k: string) => [...row().querySelectorAll('[role="cell"]')].find(c => c.textContent === k) as HTMLElement;
+
+  it("la rangée est `omni-dt-lined` ; ordre du DOM inchangé (grand écran) ; chaque cellule porte son rang mobile", async () => {
+    await show(table({ columns: cols }));
+    expect(row().className).toContain("omni-dt-lined");
+    expect([...row().querySelectorAll('[role="cell"]')].map(c => c.textContent)).toEqual(["Alpha", "a3", "q", "3", "p", "s"]);
+    expect(cell("Alpha").style.getPropertyValue("--m-order")).toBe("2");
+    expect(cell("3").style.getPropertyValue("--m-order")).toBe("2"); // même ligne que « Alpha » malgré son rang de bureau
+    expect(cell("a3").style.getPropertyValue("--m-order")).toBe("4");
+    expect(cell("p").style.getPropertyValue("--m-order")).toBe("6");
+    expect(cell("s").style.getPropertyValue("--m-order")).toBe("1000"); // sans ligne : après
+  });
+  it("un saut de ligne entre deux lignes seulement (jamais après la dernière), masqué sur grand écran", async () => {
+    await show(table({ columns: cols }));
+    const breaks = [...row().querySelectorAll(".omni-dt-br")] as HTMLElement[];
+    expect(breaks.map(b => b.style.getPropertyValue("--m-order"))).toEqual(["3", "5"]);
+    expect(DATA_TABLE_CSS).toContain(".omni-dt-br{display:none}");
+  });
+  it("`label: false` : pas d'étiquette ; sans option : l'étiquette reste ; `end` : poussée à droite", async () => {
+    await show(table({ columns: cols }));
+    expect(cell("a3").getAttribute("data-label")).toBeNull();
+    expect(cell("s").getAttribute("data-label")).toBe("Paiement");
+    expect(cell("3").className).toContain("omni-dt-m-end");
+  });
+  it("sans `mobile` nulle part : DOM et classes identiques à avant", async () => {
+    await show(table());
+    expect(host.querySelectorAll(".omni-dt-br")).toHaveLength(0);
+    expect(row().className).not.toContain("omni-dt-lined");
+    expect(host.querySelector("[role=cell]")!.getAttribute("style") ?? "").not.toContain("--m-order");
+  });
+  it("CSS : l'ordre mobile ne vaut qu'au téléphone et sur une rangée compacte (la sous-grille de bureau n'est pas réordonnée)", () => {
+    const [desktop, mobile] = DATA_TABLE_CSS.split("@media (max-width:640px){");
+    expect(desktop).not.toContain("--m-order");
+    expect(mobile).toContain(".omni-dt-lined>.omni-dt-cell{order:var(--m-order,0)}");
+    expect(mobile).toContain(".omni-dt-lined{flex-direction:row;flex-wrap:wrap");
+    expect(mobile).toContain(".omni-dt-lined>.omni-dt-m-end{margin-left:auto");
   });
 });
