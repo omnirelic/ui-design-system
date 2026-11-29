@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
 import "./channels-css";
 import { extraPills, lastConnection, statePill, ACTION_LABEL, actionsFor, type Channel, type ChannelAction, type Pill, type SendPolicyView } from "./channels-model";
 
-export function ChannelPill({ pill, live = false }: { pill: Pill; live?: boolean }) {
-  return <span className="omni-ch-pill" data-tone={pill.tone} data-live={live ? "true" : undefined}>{live ? <i className="omni-ch-dot" aria-hidden="true" /> : null}{pill.label}</span>;
+export function ChannelPill({ pill, live = false, children }: { pill: Pill; live?: boolean; children?: ReactNode }) {
+  return <span className="omni-ch-pill" data-tone={pill.tone} data-live={live ? "true" : undefined}>{live ? <i className="omni-ch-dot" aria-hidden="true" /> : null}{pill.label}{children}</span>;
 }
 
 export type ChannelCardProps = { channel: Channel; policy?: SendPolicyView; icon?: ReactNode; selected?: boolean; onSelect?: (id: string) => void };

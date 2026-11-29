@@ -64,12 +64,27 @@ const STEPS = ["Ouvrir WhatsApp sur le téléphone", "Appareils connectés, puis
 
 export type PairingQrProps = { state: PairingState; now: number; address?: string | null; onRetry: () => void; onDone?: () => void };
 
+/** Ce que le lecteur d'écran entend : un message par ÉVÉNEMENT (nouveau code, scanné, connecté, expiré), jamais le décompte qui change chaque seconde. */
+function announcement(phase: PairingPhase): string | null {
+  return phase === "waiting" ? "Nouveau QR à scanner" : phase === "starting" || phase === "failed" ? null : PHASE_LABEL[phase];
+}
+
 export function PairingQr({ state, now, address, onRetry, onDone }: PairingQrProps) {
   const retry = state.phase === "expired" || state.phase === "failed";
-  const label = state.phase === "waiting" ? `${PHASE_LABEL.waiting} · ${countdown(state.expiresAt, now)}` : PHASE_LABEL[state.phase];
+  const boxRef = useRef<HTMLDivElement>(null);
+  const refocus = useRef(false);
+  // Un nouveau code (WhatsApp en renouvelle un toutes les ~20 s) re-crée le nœud annoncé : la même phrase est relue.
+  const [renewals, setRenewals] = useState(0);
+  const lastCode = useRef<string | null>(null);
+  useEffect(() => { if (state.code && state.code !== lastCode.current) setRenewals((n) => n + 1); lastCode.current = state.code; }, [state.code]);
+  // « Nouveau QR » / « Réessayer » disparaissent au clic : sans cela le focus tombe sur <body>.
+  useEffect(() => { if (refocus.current) { refocus.current = false; boxRef.current?.focus({ preventScroll: true }); } }, [state.phase]);
+  const heard = announcement(state.phase);
+  const onRetryClick = () => { refocus.current = true; onRetry(); };
   return (
-    <div className="omni-ch-qrbox" aria-live="polite">
-      <ChannelPill pill={{ tone: TONE[state.phase], label }} />
+    <div className="omni-ch-qrbox" ref={boxRef} tabIndex={-1}>
+      <span className="omni-ch-sr" role="status" aria-live="polite">{heard ? <span key={`${state.phase}-${renewals}`}>{heard}</span> : null}</span>
+      <ChannelPill pill={{ tone: TONE[state.phase], label: PHASE_LABEL[state.phase] }}>{state.phase === "waiting" ? <span role="timer" aria-live="off" aria-label="Temps restant"> · {countdown(state.expiresAt, now)}</span> : null}</ChannelPill>
       {state.phase === "connected" ? (
         <div className="omni-ch-done"><span className="omni-ch-tick" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>{address ? <span>{address}</span> : null}</div>
       ) : state.phase === "failed" ? (
@@ -80,7 +95,7 @@ export function PairingQr({ state, now, address, onRetry, onDone }: PairingQrPro
         <div className="omni-ch-qr" data-ghost="true" data-old={state.phase === "expired" ? "true" : undefined} aria-busy={state.phase === "starting"}><span /></div>
       )}
       {state.phase === "waiting" ? <ol className="omni-ch-steps">{STEPS.map((s) => <li key={s}>{s}</li>)}</ol> : null}
-      {retry ? <button type="button" className="omni-ch-btn" data-tone="primary" onClick={onRetry}>{state.phase === "expired" ? "Nouveau QR" : "Réessayer"}</button> : null}
+      {retry ? <button type="button" className="omni-ch-btn" data-tone="primary" onClick={onRetryClick}>{state.phase === "expired" ? "Nouveau QR" : "Réessayer"}</button> : null}
       {state.phase === "connected" && onDone ? <button type="button" className="omni-ch-btn" data-tone="primary" onClick={onDone}>Terminer</button> : null}
     </div>
   );

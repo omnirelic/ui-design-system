@@ -32,6 +32,8 @@ button.omni-ch-card:hover{background:${CARD_ELEVATED}}
 .omni-ch-btn[data-tone="primary"]{background:${ACCENT};border-color:${ACCENT};color:${ON_ACCENT}}
 .omni-ch-btn[data-tone="danger"]{color:${BAD};border-color:${mix(BAD, 55)}}
 .omni-ch-btn:disabled{opacity:.5;cursor:default}
+.omni-ch-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.omni-ch-qrbox:focus{outline:none}.omni-ch-qrbox:focus-visible{outline:2px solid ${ACCENT};outline-offset:4px;border-radius:12px}
 .omni-ch-qrbox{display:flex;flex-direction:column;align-items:center;gap:16px;padding:8px 0}
 .omni-ch-qr{display:grid;place-items:center;width:240px;height:240px;border-radius:16px;background:white;padding:16px;box-sizing:border-box}
 .omni-ch-qr svg{display:block;width:100%;height:100%}

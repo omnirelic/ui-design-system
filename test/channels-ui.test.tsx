@@ -84,6 +84,48 @@ describe("QR à scanner", () => {
     expect(f.closed).toHaveBeenCalledTimes(2);
     root = createRoot(host);
   });
+  it("le décompte n'est jamais lu en direct (minuteur, pas de zone live autour) ; un NOUVEAU code est annoncé une fois (WhatsApp le renouvelle ~20 s)", async () => {
+    const f = flow();
+    await show(h(Probe, { start: f.start }));
+    expect(q(".omni-ch-qrbox")?.hasAttribute("aria-live")).toBe(false);
+    await act(async () => { f.last().onCode("QR-1"); });
+    const timer = q('[role="timer"]')!;
+    expect(timer.getAttribute("aria-live")).toBe("off");
+    expect(timer.textContent).toMatch(/\d:\d\d/);
+    const live = q('.omni-ch-sr[role="status"]')!;
+    expect(live.getAttribute("aria-live")).toBe("polite");
+    expect(live.textContent).toBe("Nouveau QR à scanner");
+    const first = live.firstElementChild;
+    await act(async () => { f.last().onCode("QR-2"); });
+    expect(live.textContent).toBe("Nouveau QR à scanner");
+    expect(live.firstElementChild).not.toBe(first); // nœud neuf : annoncé de nouveau
+    expect(live.textContent).not.toMatch(/\d:\d\d/); // pas de compte à rebours dans la zone live
+    vi.useFakeTimers();
+    await act(async () => { vi.advanceTimersByTime(3000); });
+    expect(live.textContent).toBe("Nouveau QR à scanner"); // les secondes qui passent n'y changent rien
+    vi.useRealTimers();
+  });
+  it("les autres états sont annoncés : scanné, connecté, expiré", async () => {
+    const f = flow();
+    await show(h(Probe, { start: f.start }));
+    await act(async () => { f.last().onCode("QR-1"); f.last().onScanned(); });
+    expect(q('.omni-ch-sr[role="status"]')!.textContent).toBe("Scanné");
+    await act(async () => { f.last().onState("connected"); });
+    expect(q('.omni-ch-sr[role="status"]')!.textContent).toBe("Connecté");
+  });
+  it("« Nouveau QR » et « Réessayer » : le bouton disparaît, le focus passe à la zone du QR (jamais perdu sur <body>)", async () => {
+    const f = flow();
+    await show(h(Probe, { start: f.start }));
+    await act(async () => { f.last().onCode("QR-A"); f.last().onTimeout(); });
+    const retry = btn("Nouveau QR")!; retry.focus();
+    await click(retry);
+    expect(document.activeElement).toBe(q(".omni-ch-qrbox"));
+    expect(q(".omni-ch-qrbox")!.getAttribute("tabindex")).toBe("-1");
+    await act(async () => { f.last().onError("Connexion impossible"); });
+    const again = btn("Réessayer")!; again.focus();
+    await click(again);
+    expect(document.activeElement).toBe(q(".omni-ch-qrbox"));
+  });
   it("échec de connexion : message annoncé (alert) et Réessayer", async () => {
     const start: PairingStart = async () => ({ error: "Connexion impossible" });
     await show(h(Probe, { start }));
