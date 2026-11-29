@@ -27,14 +27,14 @@ export interface ThemeInterface {
 const CUISINES_DARK: ThemeValuesInterface = {
   scheme: "dark",
   tokens: {
-    bg: "#0d0d0d", bg2: "#111111", card: "#111111", "card-elevated": "#161616", border: "#2a2a2a", "border-strong": "#3a3a3a",
+    bg: "#0d0d0d", bg2: "#111111", card: "#111111", "card-elevated": "#161616", border: "#2a2a2a", "border-strong": "#6e6e6e",
     txt: "#f0ebe0", dim: "#9a9a9a", dim2: "#8a8a8a", accent: "#00c853", "on-accent": "#07110a", "on-tone": "#07110a", danger: "#ef4444",
   },
 };
 const CUISINES_LIGHT: ThemeValuesInterface = {
   scheme: "light",
   tokens: {
-    bg: "#f6f6f3", bg2: "#ffffff", card: "#ffffff", "card-elevated": "#efefeb", border: "#d0d0c9", "border-strong": "#b8b8b0",
+    bg: "#f6f6f3", bg2: "#ffffff", card: "#ffffff", "card-elevated": "#efefeb", border: "#d0d0c9", "border-strong": "#8a8a84",
     txt: "#161616", dim: "#5b5b57", dim2: "#6b6b66", accent: "#008f3f", "on-accent": "#ffffff", "on-tone": "#ffffff", danger: "#d92d2d",
   },
 };
@@ -46,7 +46,7 @@ const BW_DARK: ThemeValuesInterface = {
   fonts: BW_FONTS,
   radiusLg: 18,
   tokens: {
-    bg: "#000000", bg2: "#0c0c0c", card: "#141414", "card-elevated": "#1c1c1c", border: "#262626", "border-strong": "#3d3d3d",
+    bg: "#000000", bg2: "#0c0c0c", card: "#141414", "card-elevated": "#1c1c1c", border: "#262626", "border-strong": "#757575",
     txt: "#ffffff", dim: "#a6a6a6", dim2: "#8c8c8c", info: "#a6a6a6", accent: "#ffffff", "accent-end": "#ffffff", "accent-light": "#ffffff12", "on-accent": "#000000", "on-tone": "#000000", success: "#ffffff",
   },
 };
@@ -55,7 +55,7 @@ const BW_LIGHT: ThemeValuesInterface = {
   fonts: BW_FONTS,
   radiusLg: 18,
   tokens: {
-    bg: "#ffffff", bg2: "#f4f4f4", card: "#ececec", "card-elevated": "#e2e2e2", border: "#d9d9d9", "border-strong": "#bdbdbd",
+    bg: "#ffffff", bg2: "#f4f4f4", card: "#ececec", "card-elevated": "#e2e2e2", border: "#d9d9d9", "border-strong": "#858585",
     txt: "#000000", dim: "#555555", dim2: "#6b6b6b", info: "#555555", danger: "#c81e3a", warning: "#9a5200", accent: "#000000", "accent-end": "#000000", "accent-light": "#00000010", "on-accent": "#ffffff", "on-tone": "#ffffff", success: "#000000",
   },
 };

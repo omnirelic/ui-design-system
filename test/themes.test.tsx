@@ -26,7 +26,7 @@ describe("thèmes : jeux de jetons", () => {
     expect(d["--o-bg"]).toBe("#000000");
     expect(d["--o-card"]).toBe("#141414");
     expect(d["--o-border"]).toBe("#262626");
-    expect(d["--o-border-strong"]).toBe("#3d3d3d");
+    expect(d["--o-border-strong"]).toBe("#757575"); // écart voulu avec bw.css (3:1 sur les bords de champ)
     expect(d["--o-accent"]).toBe("#ffffff");
     expect(d["--o-on-accent"]).toBe("#000000");
     expect(d["--o-font-display"]).toBe("Cormorant Garamond");

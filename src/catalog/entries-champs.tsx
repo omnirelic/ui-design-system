@@ -1,5 +1,6 @@
 import { Checkbox } from "../web/Checkbox";
 import { FormField } from "../web/FormField";
+import { InfoTip } from "../web/InfoTip";
 import { Input } from "../web/Input";
 import { RadioGroup } from "../web/RadioGroup";
 import { StatCard, StatGrid } from "../web/StatGrid";
@@ -40,11 +41,12 @@ export const CHAMPS_ENTRIES: CatalogEntrySourceInterface[] = [
     group: "champs",
     kind: "component",
     render: () => (
-      <FormField label="Tarif de l'heure" required error="Obligatoire">
+      <FormField label="Tarif de l'heure" required tip="Hors taxes" hint="En F CFA" error="Obligatoire">
         <Input defaultValue="" />
       </FormField>
     ),
   },
+  { name: "InfoTip", group: "champs", kind: "component", render: () => <InfoTip content="Hors taxes" /> },
   {
     name: "Switch",
     group: "champs",

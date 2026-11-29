@@ -1,7 +1,8 @@
 // Zone de texte — reprise de ui/Textarea.tsx de cuisines.cm (version améliorée), sans la couche `backdrop` (mise en forme du composer de messagerie : reprise avec les conversations).
 import { forwardRef, useCallback, useLayoutEffect, useRef, type TextareaHTMLAttributes } from "react";
 import { FONT, TXT } from "./theme";
-import { FIELD_BASE, FIELD_ERROR_STYLE, fieldFocusStyle, useFieldFocus } from "./form-field-style";
+import { useFieldA11y } from "./form-field-context";
+import { FIELD_BASE, FIELD_ERROR_STYLE, fieldDisabledStyle, fieldFocusStyle, useFieldFocus } from "./form-field-style";
 
 export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
   error?: string;
@@ -12,8 +13,10 @@ export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
   bare?: boolean;
 };
 
-export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea({ error, autoGrow, bare, maxHeight = 110, rows = 2, style, onFocus, onBlur, onChange, ...rest }, ref) {
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea({ error, autoGrow, bare, maxHeight = 110, rows = 2, style, onFocus, onBlur, onChange, id: idProp, "aria-describedby": describedByProp, ...rest }, ref) {
   const f = useFieldFocus();
+  const a = useFieldA11y(idProp, error, describedByProp);
+  const invalid = !!error || !!a.ctx?.errorShown;
   const inner = useRef<HTMLTextAreaElement | null>(null);
   const setRef = useCallback((el: HTMLTextAreaElement | null) => {
     inner.current = el;
@@ -24,11 +27,14 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   useLayoutEffect(() => { if (autoGrow && inner.current) grow(inner.current); }, [autoGrow, grow, rest.value]);
   return (
     <div style={{ position: "relative" }}>
-      <div style={bare ? undefined : { ...FIELD_BASE, ...fieldFocusStyle(f.focused, !!error) }}>
+      <div style={bare ? undefined : { ...FIELD_BASE, ...fieldFocusStyle(f.focused, invalid), ...fieldDisabledStyle(rest.disabled) }}>
         <textarea
           ref={setRef}
           rows={rows}
-          aria-invalid={error ? true : undefined}
+          id={a.id}
+          aria-invalid={invalid ? true : undefined}
+          aria-describedby={a.describedBy}
+          aria-required={a.required ? true : undefined}
           onChange={(e) => { if (autoGrow) grow(e.currentTarget); onChange?.(e); }}
           style={{ width: "100%", boxSizing: "border-box", resize: "none", display: "block", background: "transparent", border: "none", outline: "none", color: TXT, fontSize: FONT.body, fontFamily: "inherit", lineHeight: 1.5, padding: "9px 12px", maxHeight: autoGrow ? maxHeight : undefined, ...style }}
           onFocus={(e) => { f.onFocus(); onFocus?.(e); }}
@@ -36,7 +42,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
           {...rest}
         />
       </div>
-      {error && <div role="alert" style={{ ...FIELD_ERROR_STYLE, fontSize: FONT.caption }}>{error}</div>}
+      {a.ownError(error) && <div id={a.errorId} role="alert" style={{ ...FIELD_ERROR_STYLE, fontSize: FONT.label }}>{error}</div>}
     </div>
   );
 });
