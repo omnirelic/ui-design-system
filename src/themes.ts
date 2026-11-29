@@ -39,7 +39,7 @@ const CUISINES_LIGHT: ThemeValuesInterface = {
   },
 };
 
-// Blackwalker : noir et blanc, valeurs de blkwlkr/web/bw.css. Succès = blanc (icône et libellé le portent) ; avertissement et erreur gardent leur teinte (le DS).
+// Blackwalker : noir et blanc, valeurs de blkwlkr/web/bw.css. Succès = blanc (icône et libellé le portent) ; avertissement et erreur gardent leur teinte (celle du DS en sombre, assombrie en clair pour le contraste AA).
 const BW_FONTS = { display: "Cormorant Garamond", body: "Manrope" } as const;
 const BW_DARK: ThemeValuesInterface = {
   scheme: "dark",
@@ -47,7 +47,7 @@ const BW_DARK: ThemeValuesInterface = {
   radiusLg: 18,
   tokens: {
     bg: "#000000", bg2: "#0c0c0c", card: "#141414", "card-elevated": "#1c1c1c", border: "#262626", "border-strong": "#3d3d3d",
-    txt: "#ffffff", dim: "#a6a6a6", dim2: "#6b6b6b", accent: "#ffffff", "accent-end": "#ffffff", "accent-light": "#ffffff12", "on-accent": "#000000", "on-tone": "#000000", success: "#ffffff",
+    txt: "#ffffff", dim: "#a6a6a6", dim2: "#8c8c8c", info: "#a6a6a6", accent: "#ffffff", "accent-end": "#ffffff", "accent-light": "#ffffff12", "on-accent": "#000000", "on-tone": "#000000", success: "#ffffff",
   },
 };
 const BW_LIGHT: ThemeValuesInterface = {
@@ -56,7 +56,7 @@ const BW_LIGHT: ThemeValuesInterface = {
   radiusLg: 18,
   tokens: {
     bg: "#ffffff", bg2: "#f4f4f4", card: "#ececec", "card-elevated": "#e2e2e2", border: "#d9d9d9", "border-strong": "#bdbdbd",
-    txt: "#000000", dim: "#555555", dim2: "#8a8a8a", accent: "#000000", "accent-end": "#000000", "accent-light": "#00000010", "on-accent": "#ffffff", "on-tone": "#ffffff", success: "#000000",
+    txt: "#000000", dim: "#555555", dim2: "#6b6b6b", info: "#555555", danger: "#c81e3a", warning: "#9a5200", accent: "#000000", "accent-end": "#000000", "accent-light": "#00000010", "on-accent": "#ffffff", "on-tone": "#ffffff", success: "#000000",
   },
 };
 
