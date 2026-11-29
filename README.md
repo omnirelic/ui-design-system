@@ -144,3 +144,18 @@ Repris de la version améliorée de cuisines.cm (`ui/Input`, `ui/Textarea`, `ui/
 ![Champs sous blackwalker (sombre, clair) et cuisines](docs/screenshots/lot2-champs.png)
 
 Accessibilité et fidélité (correctifs de relecture) : `FormField` relie son libellé au champ (`useId`, `htmlFor`, `aria-describedby` vers l'aide et l'erreur, `aria-required`) pour `Input`, `Textarea`, `Switch` et `RadioGroup` (`aria-labelledby`). `hint` (texte sous le champ) et `tip` (pastille `InfoTip`, 6 mots max, sur le `Tooltip` du DS) sont restaurés. Une erreur ne s'affiche qu'une fois : sous un `FormField`, c'est lui qui la montre. Erreurs, libellés et précisions de tuile à 12 px, valeur de tuile à 21 px en chiffres alignés. Bord de champ, piste éteinte du `Switch` et rond du `RadioGroup` sur `--o-border-strong`, éclairci pour atteindre 3:1 (écart voulu avec bw.css et cuisines.cm). Champ désactivé estompé, cibles tactiles 44 px (zone étendue du `Switch`, hauteur mini des radios sur mobile), tuile sur `--o-bg2`. Lueur du `Switch` allumé identique à cuisines.cm (`packages/design-system/src/Switch.tsx` : `0 0 10px -1px` à 55 % de l'accent), pastille en dégradé `#fdfdfd` vers `#dcdcdc` comme l'original.
+
+## Icône légère (`/icon`) pour les vitrines publiques
+
+`Icon name="…"` de la racine embarque le registre complet (~200 glyphes Phosphor, ~520 ko minifiés) : à garder pour les admins. Une vitrine publique importe l'icône légère, où l'hôte fournit les glyphes (élagués par le bundler, `sideEffects: false`) :
+
+```tsx
+import { Icon, createIconSet } from '@omnirelic/ui-design-system/icon';
+import { Check, Plus } from '@phosphor-icons/react';
+
+<Icon icon={Check} size={18} />                                   // glyphe direct
+const Icons = createIconSet({ 'status-check': Check, 'action-add': Plus });
+<Icons name="status-check" weight="bold" />                       // noms sémantiques, uniquement ceux de l'hôte
+```
+
+Même rendu que la racine (taille 20, trait `light`, `flexShrink: 0`, ton de registre via `{ icon, tone }`). Un nom hors du jeu lève une erreur. Mesure : `Icon` + 1 glyphe = 2,9 ko, contre 521 ko pour `Icon` de la racine ; un jeton (`semantic`) seul = 0,2 ko. `test/icon-bundle.test.ts` échoue si l'icône légère ou la racine tirent à nouveau le registre.

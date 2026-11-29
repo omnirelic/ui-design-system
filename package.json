@@ -1,6 +1,6 @@
 {
   "name": "@omnirelic/ui-design-system",
-  "version": "0.3.0-alpha.14",
+  "version": "0.3.0-alpha.15",
   "type": "module",
   "description": "Identité visuelle omnirelic — tokens + composants React (web + React Native) consommés par tous les providers du réseau.",
   "main": "./dist/index.js",
@@ -62,6 +62,10 @@
       "types": "./dist/web/entry-admin-shell-router.d.ts",
       "default": "./dist/web/entry-admin-shell-router.js"
     },
+    "./icon": {
+      "types": "./dist/web/entry-icon.d.ts",
+      "default": "./dist/web/entry-icon.js"
+    },
     "./phone": {
       "types": "./dist/web/entry-phone.d.ts",
       "default": "./dist/web/entry-phone.js"
@@ -79,6 +83,7 @@
       "default": "./dist/native/index.js"
     }
   },
+  "sideEffects": false,
   "files": ["dist"],
   "publishConfig": { "registry": "https://npm.pkg.github.com" },
   "repository": { "type": "git", "url": "https://github.com/omnirelic/ui-design-system.git" },
@@ -106,6 +111,7 @@
   },
   "devDependencies": {
     "@types/react": "^18.3.1",
+    "esbuild": "0.21.5",
     "react": "^18.3.1",
     "react-qr-code": "^2.2.0",
     "libphonenumber-js": "^1.11.0",
