@@ -128,3 +128,9 @@ Repris de `web/src/admin/shell` (`registry.ts`, `hubs.ts`, `hub-groups.ts`, `nav
 
 - Web : `react` et `react-qr-code` (la racine exporte `QrCard`). `libphonenumber-js` seulement pour `/phone`, `react-router-dom` seulement pour `/query-params`, `/entity`, `/image-gallery` et `/admin-shell-router`.
 - Natif (`/native`) : `react-native`, `react-native-svg`, `expo-camera`, `expo-linear-gradient`, `phosphor-react-native` sont à installer par l'app mobile ; ils ne sont **pas** déclarés en peerDependencies. GitHub Packages retire `peerDependenciesMeta` du registre : un peer natif, même marqué optionnel, fait échouer `npm install` (ERESOLVE) dans une app web.
+
+## Thèmes d'espace (`THEMES`, `themeCss`, `themeVars`)
+
+Un thème est un jeu de valeurs pour les jetons `--o-*`, jamais un composant forké. `THEMES.cuisines` (vert, neutres de CLP) et `THEMES.blackwalker` (noir et blanc, valeurs de `blkwlkr/web/bw.css`, sombre et clair). `themeCss(THEMES.blackwalker)` rend la feuille `[data-theme="blackwalker"]` (+ `[data-mode="light"]`), à poser sur la racine de l'espace. Jetons ajoutés : `--o-card-elevated`, `--o-border-strong`, `--o-on-accent`, `--o-accent-end` (fin du dégradé du bouton plein), `--o-font-display`, `--o-font-body`, `--o-radius-lg`. Sans thème, chaque jeton retombe sur la valeur d'avant : aucun changement pour les espaces existants. `Button` et `Badge` lisent désormais ces jetons. En noir et blanc, le succès est blanc ; avertissement et erreur gardent leur teinte, toujours avec libellé ou icône.
+
+![Thèmes blackwalker (sombre, clair) et cuisines](docs/screenshots/lot1-themes.png)
