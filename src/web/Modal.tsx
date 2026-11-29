@@ -33,7 +33,7 @@ export function Modal({ open, onClose, title, children, footer, maxWidth = 380, 
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
       style={{ position: "fixed", inset: 0, zIndex, background: shades.overlay, display: "flex", alignItems: "center", justifyContent: "center", padding: 20, backdropFilter: "blur(4px)" }}
     >
-      <div style={{ width: "100%", maxWidth, maxHeight: "85vh", display: "flex", flexDirection: "column", background: CARD, border: `1px solid ${BORDER}`, borderRadius: radius.lg + 4, boxShadow: "0 24px 60px rgba(0,0,0,.5)", overflow: "hidden" }}>
+      <div role="dialog" aria-modal="true" aria-label={title} style={{ width: "100%", maxWidth, maxHeight: "85vh", display: "flex", flexDirection: "column", background: CARD, border: `1px solid ${BORDER}`, borderRadius: radius.lg + 4, boxShadow: "0 24px 60px rgba(0,0,0,.5)", overflow: "hidden" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 18px", borderBottom: `1px solid ${BORDER}`, flexShrink: 0 }}>
           <div style={{ fontSize: FONT.base, fontWeight: 800, color: TXT }}>{title}</div>
           <Reactive

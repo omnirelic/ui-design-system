@@ -42,9 +42,9 @@ export const CONVERSATIONS_CSS = `
 .omni-cv-thread{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"head" "body";min-width:0;min-height:0}
 .omni-cv-thread[data-panel]{grid-template-columns:minmax(0,1fr) 300px}
 .omni-cv-thread[data-panel]{grid-template-areas:"head head" "body side"}
-@media (max-width:1099px){.omni-cv-thread[data-panel]{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "side" "body"}.omni-cv-thread[data-panel="closed"] .omni-cv-side{display:none}}
+@media (max-width:1099px){.omni-cv-thread[data-panel]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"head" "side" "body"}.omni-cv-thread[data-panel="closed"] .omni-cv-side{display:none}}
 .omni-cv-head{grid-area:head;display:flex;align-items:center;gap:8px;min-height:60px;padding:8px 14px;border-bottom:1px solid ${BORDER};background:${BG2}}
-.omni-cv-title{margin:0;flex:1;min-width:0;font-family:${FONT_TITLE};font-size:1.125rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.omni-cv-title{margin:0;flex:1;min-width:0;font-family:${FONT_TITLE};font-size:1.375rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .omni-cv-back,.omni-cv-sidebtn{min-height:44px}
 @media (min-width:900px){.omni-cv-back{display:none}}
 @media (min-width:1100px){.omni-cv-sidebtn{display:none}}
@@ -73,7 +73,7 @@ export const CONVERSATIONS_CSS = `
 .omni-cv-viapop .omni-cv-grow{flex:1}
 .omni-cv-tag{font-size:.75rem;color:${DIM}}
 .omni-cv-side{grid-area:side;min-width:0;overflow-y:auto;padding:14px;border-left:1px solid ${BORDER};background:${BG2};display:flex;flex-direction:column;gap:14px}
-@media (max-width:1099px){.omni-cv-side{border-left:0;border-bottom:1px solid ${BORDER};max-height:50%}}
+@media (max-width:1099px){.omni-cv-side{border-left:0;border-bottom:1px solid ${BORDER};max-height:40dvh}}
 .omni-cv-side h3{margin:0 0 6px;font-family:${FONT_TITLE};font-size:.8125rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:${DIM}}
 .omni-cv-who{display:flex;align-items:center;gap:12px}
 .omni-cv-who b{font-size:1.0625rem}
