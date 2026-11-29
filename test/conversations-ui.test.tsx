@@ -100,6 +100,20 @@ describe("Composer", () => {
     expect(onSend).toHaveBeenCalledWith("Bonjour");
     expect(q<HTMLTextAreaElement>("textarea")!.value).toBe("");
   });
+  it("après « Envoyer » (cliqué), le focus revient dans la zone de texte, réussite comme échec (le bouton se désactive, le focus ne se perd pas)", async () => {
+    for (const result of [null, "Envoi impossible"]) {
+      const onSend = vi.fn().mockResolvedValue(result);
+      await show(h(Composer, { onSend }));
+      const ta = q<HTMLTextAreaElement>("textarea")!;
+      await type(ta, "Bonjour");
+      const submit = q<HTMLButtonElement>('button[type="submit"]')!;
+      submit.focus();
+      await click(submit);
+      expect(onSend).toHaveBeenCalledTimes(1);
+      expect(document.activeElement).toBe(q("textarea"));
+      await act(async () => root.unmount()); root = createRoot(host);
+    }
+  });
   it("un échec garde le texte et l'annonce", async () => {
     const onSend = vi.fn().mockResolvedValue("Envoi impossible");
     await show(h(Composer, { onSend }));
