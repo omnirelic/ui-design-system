@@ -1,9 +1,10 @@
 // Drawer de CLP (web/src/ui/Drawer.tsx) : panneau latéral qui glisse depuis la droite. En-tête (fil d'Ariane, titre, extra, ×),
 // barre d'actions fixe, corps qui défile, pied fixe. Fermeture par ×, Échap ou clic sur le fond, avec animation de sortie (280 ms) avant démontage.
-// Comme CLP : pas de piège de focus ni de rôle `dialog` (non ajoutés). Couleurs = jetons du thème ; titre dans la police d'affichage omnirelic (CLP : Cormorant Garamond).
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type Ref } from "react";
-import { BG, BORDER, CARD, TXT, rem, MONO } from "./theme";
-import { typography } from "../tokens";
+// Accessibilité : `role="dialog"` nommé par le titre ; avec voile (ou `outsideClose`) le tiroir est modal : `aria-modal`, reste de la page inerte, focus sur Fermer à l'ouverture
+// (sauf champ déjà focalisé), Tab en boucle, focus rendu à l'élément d'origine à la fermeture. Sans voile, la vue derrière reste utilisable : aucun piège. Couleurs = jetons du thème ; titre dans la police d'affichage omnirelic (CLP : Cormorant Garamond).
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode, type Ref } from "react";
+import { BG, BORDER, CARD, FONT_TITLE, FONT_UI, TITLE_WEIGHT, TXT, rem } from "./theme";
+import { activateModalFocus } from "./modal-focus";
 import { Icon } from "./Icon";
 import { ControlButton, SHADOW_DRAWER, VEIL, Z } from "./controls";
 
@@ -30,13 +31,15 @@ export type DrawerProps = {
   bare?: boolean;
   /** Le conteneur qui défile (parallaxe, en-tête réduit). */
   bodyRef?: Ref<HTMLDivElement>;
+  /** Nom du dialogue quand il n'a pas de titre visible (`bare`). */
+  ariaLabel?: string;
   /** Pied FIXE sous le corps (reste visible quand le corps défile) : total + action principale d'un formulaire. */
   footer?: ReactNode;
 };
 
 const SLIDE_MS = 280; // doit matcher la transition transform ci-dessous
 
-export function Drawer({ open, onClose, title, crumbs, width = 560, actions, children, skin, veil = true, outsideClose = false, headerExtra, footer, bare, bodyRef }: DrawerProps) {
+export function Drawer({ open, onClose, title, crumbs, width = 560, actions, children, skin, veil = true, outsideClose = false, headerExtra, footer, bare, bodyRef, ariaLabel }: DrawerProps) {
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   useEffect(() => {
@@ -61,6 +64,18 @@ export function Drawer({ open, onClose, title, crumbs, width = 560, actions, chi
     return () => clearTimeout(t);
   }, [open]);
 
+  const modal = veil || outsideClose;
+  const titleId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  // Relevé au rendu qui ouvre : un `autoFocus` d'enfant déplace le focus avant les effets.
+  const openerRef = useRef<HTMLElement | null>(null);
+  if (open && !mounted && typeof document !== "undefined") openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  useEffect(() => {
+    if (!open || !mounted || !modal || !panelRef.current) return;
+    return activateModalFocus(panelRef.current, { opener: openerRef.current, initialFocus: () => closeBtnRef.current });
+  }, [open, mounted, modal]);
+
   if (!mounted) return null;
   const border = skin?.border ?? BORDER;
   const background = skin?.background ?? CARD;
@@ -71,13 +86,18 @@ export function Drawer({ open, onClose, title, crumbs, width = 560, actions, chi
       onClick={veil || outsideClose ? onClose : undefined}
       style={{
         position: "fixed", top: 0, right: 0, bottom: 0, left: 0, background: veil ? VEIL : "transparent", zIndex: Z.drawer,
-        display: "flex", justifyContent: "flex-end", fontFamily: MONO,
+        display: "flex", justifyContent: "flex-end", fontFamily: FONT_UI,
         opacity: visible ? 1 : 0, transition: "opacity 0.22s ease",
         ...(veil || outsideClose ? {} : { pointerEvents: "none" }),
       }}
     >
       <div
         data-drawer-panel
+        ref={panelRef}
+        role="dialog"
+        aria-modal={modal ? true : undefined}
+        aria-labelledby={!bare && title ? titleId : undefined}
+        aria-label={bare || !title ? ariaLabel ?? "Détail" : undefined}
         onClick={(e) => e.stopPropagation()}
         style={{
           ...(veil ? {} : { pointerEvents: "auto" }),
@@ -87,7 +107,7 @@ export function Drawer({ open, onClose, title, crumbs, width = 560, actions, chi
         }}
       >
         {bare ? (
-          <ControlButton variant="bare" size="raw" onClick={onClose} aria-label="Fermer" title="Fermer"
+          <ControlButton ref={closeBtnRef} variant="bare" size="raw" onClick={onClose} aria-label="Fermer" title="Fermer"
             style={{ position: "absolute", top: 14, right: 16, zIndex: Z.sticky * 2, fontSize: 22, padding: rem(7), borderRadius: rem(10), background: `color-mix(in srgb, ${BG} 55%, transparent)`, backdropFilter: "blur(6px)", border: `1px solid ${border}` }}>
             <Icon name="action-close" size="1em" weight="bold" />
           </ControlButton>
@@ -95,11 +115,11 @@ export function Drawer({ open, onClose, title, crumbs, width = 560, actions, chi
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: rem(16), padding: `${rem(20)} ${rem(28)}`, borderBottom: `1px solid ${border}`, flexShrink: 0 }}>
             <div style={{ minWidth: 0, display: "flex", flexDirection: "column", gap: rem(6) }}>
               {crumbs}
-              <div style={{ fontSize: 20, color: TXT, fontFamily: `${typography.fontDisplay}, sans-serif`, fontWeight: 300, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", ...skin?.title }}>{title}</div>
+              <div id={titleId} style={{ fontSize: 20, color: TXT, fontFamily: FONT_TITLE, fontWeight: TITLE_WEIGHT, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", ...skin?.title }}>{title}</div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: rem(8), flexShrink: 0 }}>
               {headerExtra}
-              <ControlButton variant="bare" size="raw" onClick={onClose} aria-label="Fermer" title="Fermer" style={{ fontSize: 24, flexShrink: 0 }}><Icon name="action-close" size="1em" weight="bold" /></ControlButton>
+              <ControlButton ref={closeBtnRef} variant="bare" size="raw" onClick={onClose} aria-label="Fermer" title="Fermer" style={{ fontSize: 24, flexShrink: 0 }}><Icon name="action-close" size="1em" weight="bold" /></ControlButton>
             </div>
           </div>
         )}

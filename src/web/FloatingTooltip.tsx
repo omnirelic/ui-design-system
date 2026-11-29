@@ -3,7 +3,7 @@
 // vrai = la bulle n'apporte rien, on ne l'affiche pas. Règle de CLP : une infobulle explique une chose non évidente, jamais l'écho d'un libellé.
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useFloating, useHover, useFocus, useClick, useDismiss, useRole, useInteractions, offset, flip, shift, arrow, autoUpdate, FloatingArrow, FloatingPortal } from "@floating-ui/react";
-import { BORDER, CARD, FONT, MONO, TXT } from "./theme";
+import { BORDER, CARD, FONT, FONT_UI, TXT } from "./theme";
 
 type Placement = "top" | "bottom" | "left" | "right";
 
@@ -50,7 +50,7 @@ export function FloatingTooltip({ content, placement = "top", children, style, t
               ...floatingStyles, zIndex: Z_TOOLTIP,
               // Surface surélevée (et non le fond de page) : sinon la bulle se confond avec le fond et devient illisible.
               background: CARD, color: TXT, border: `1px solid ${BORDER}`, boxShadow: "0 10px 28px rgba(0,0,0,0.5)",
-              padding: "9px 13px", borderRadius: 10, fontSize: FONT.base, fontFamily: MONO, letterSpacing: 0.2, lineHeight: 1.5, maxWidth: 300, whiteSpace: "pre-line", pointerEvents: "none",
+              padding: "9px 13px", borderRadius: 10, fontSize: FONT.base, fontFamily: FONT_UI, letterSpacing: 0.2, lineHeight: 1.5, maxWidth: 300, whiteSpace: "pre-line", pointerEvents: "none",
             }}
           >
             {content}

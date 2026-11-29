@@ -4,7 +4,7 @@
 // `value` nullable, `options[].sub` (cherché aussi, affiché à droite), `placeholder`, `searchPlaceholder`, `pinnedOption`.
 import { useMemo } from "react";
 import { Select, type SelectOption } from "./Select";
-import { DIM, MONO, rem } from "./theme";
+import { DIM, FONT_UI, rem } from "./theme";
 
 export type SearchableSelectOption = { value: string; label: string; sub?: string };
 
@@ -22,7 +22,7 @@ function toOption(o: SearchableSelectOption, pinned?: boolean): SelectOption {
   return {
     value: o.value,
     label: o.sub
-      ? <><span>{o.label}</span><span style={{ marginLeft: 8, color: DIM, fontFamily: MONO, fontSize: rem(11) }}>{o.sub}</span></>
+      ? <><span>{o.label}</span><span style={{ marginLeft: 8, color: DIM, fontFamily: FONT_UI, fontSize: rem(11) }}>{o.sub}</span></>
       : o.label,
     short: o.label,
     search: o.sub ? `${o.label} ${o.sub}` : o.label,

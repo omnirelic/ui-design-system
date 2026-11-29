@@ -41,7 +41,16 @@ export const ON_ACCENT = `var(--o-on-accent, ${colors.bg})`;
 export const ACCENT_END = `var(--o-accent-end, #22b8a0)`;
 /** Texte du bouton plein : sans thème, le vert très sombre du DS. */
 export const ON_TONE_DEEP = `var(--o-on-accent, #04211c)`;
+/** Codes et identifiants (n° de commande, #0736) : police à chasse fixe. Le texte courant de l'interface passe par FONT_UI. */
 export const MONO = `${typography.fontDisplay}, monospace`;
+/** Police du texte d'interface (boutons, menus, champs, tiroirs) : celle du thème (`--o-font-body`), sans thème Space Grotesk comme avant. */
+export const FONT_UI = `var(--o-font-body, ${typography.fontDisplay}), monospace`;
+/** Titres de page et de tiroir : police d'affichage du thème, repli sans empattement (jamais la chasse fixe). */
+export const FONT_TITLE = `var(--o-font-display, ${typography.fontDisplay}), sans-serif`;
+/** Graisse des titres : 300 sans thème ; un thème à police fine (Cormorant) la relève. */
+export const TITLE_WEIGHT = `var(--o-title-weight, 300)`;
+/** Hauteur minimale des champs (Input, Select) : aucune sans thème ; un thème pose `--o-field-height` pour aligner tous les champs. */
+export const FIELD_HEIGHT = `var(--o-field-height, auto)`;
 
 /** Police d'affichage (titres, gros chiffres) : sans thème, Space Grotesk. Le DS ne charge aucune police : l'hôte le fait. */
 export const FONT_DISPLAY = `var(--o-font-display, ${typography.fontDisplay}), monospace`;

@@ -1,5 +1,5 @@
 // Pagination de CLP (web/src/ui/Pagination.tsx) : ← 1 … n-1 n n+1 … N →, page courante teintée, rien si une seule page.
-import { ACCENT, BORDER, CARD, DIM, MONO, TXT, rem } from "./theme";
+import { ACCENT, BORDER, CARD, DIM, FONT_UI, TXT, rem } from "./theme";
 import { tint } from "./controls";
 
 export type PaginationProps = { page: number; totalPages: number; onChange: (p: number) => void };
@@ -31,7 +31,7 @@ function PageBtn({ label, active, disabled, onClick }: { label: string; active?:
       disabled={disabled}
       style={{
         background: active ? tint(ACCENT, 13) : CARD, border: `1px solid ${active ? ACCENT : BORDER}`, color: active ? ACCENT : disabled ? DIM : TXT,
-        borderRadius: 4, padding: "5px 10px", fontSize: rem(10), fontFamily: MONO, cursor: disabled ? "default" : "pointer", transition: "all 0.15s ease", opacity: disabled ? 0.4 : 1,
+        borderRadius: 4, padding: "5px 10px", fontSize: rem(10), fontFamily: FONT_UI, cursor: disabled ? "default" : "pointer", transition: "all 0.15s ease", opacity: disabled ? 0.4 : 1,
       }}
     >
       {label}
