@@ -42,3 +42,8 @@ export const ACCENT_END = `var(--o-accent-end, #22b8a0)`;
 /** Texte du bouton plein : sans thème, le vert très sombre du DS. */
 export const ON_TONE_DEEP = `var(--o-on-accent, #04211c)`;
 export const MONO = `${typography.fontDisplay}, monospace`;
+
+/** Police d'affichage (titres, gros chiffres) : sans thème, Space Grotesk. Le DS ne charge aucune police : l'hôte le fait. */
+export const FONT_DISPLAY = `var(--o-font-display, ${typography.fontDisplay}), monospace`;
+/** Police de texte : sans thème, celle héritée de l'hôte. */
+export const FONT_BODY = `var(--o-font-body, inherit)`;

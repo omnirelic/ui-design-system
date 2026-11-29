@@ -4,6 +4,8 @@ import { contrastRatio } from "../src/web/legible-color";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Badge } from "../src/web/Badge";
 import { Button } from "../src/web/Button";
+import { Text } from "../src/web/Text";
+import { Reactive } from "../src/web/Reactive";
 import { BORDER_STRONG, CARD_ELEVATED, ON_ACCENT } from "../src/web/theme";
 
 const HEX = /^#[0-9a-f]{6}([0-9a-f]{2})?$/;
@@ -34,11 +36,28 @@ describe("thèmes : jeux de jetons", () => {
     expect(l["--o-accent"]).toBe("#000000");
   });
 
-  it("blackwalker : succès en blanc, erreur et avertissement gardent la teinte du DS", () => {
+  it("blackwalker : succès en blanc, info en gris, erreur et avertissement gardent la teinte du DS en sombre", () => {
     const d = themeVars(THEMES.blackwalker.dark);
     expect(d["--o-success"]).toBe("#ffffff");
+    expect(d["--o-info"]).toBe("#a6a6a6");
+    expect(themeVars(THEMES.blackwalker.light)["--o-info"]).toBe("#555555");
     expect(d["--o-danger"]).toBeUndefined();
     expect(d["--o-warning"]).toBeUndefined();
+  });
+
+  it("textes secondaires AA (4,5:1) sur fond, carte et carte élevée, BW sombre et clair", () => {
+    for (const v of [THEMES.blackwalker.dark, THEMES.blackwalker.light]) {
+      const t = v.tokens as Record<string, string>;
+      for (const bg of [t.bg!, t.bg2!, t.card!]) expect(contrastRatio(t.dim2!, bg)).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(t.info!, t.card!)).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(THEMES.blackwalker.dark.tokens["dim2"]).toBe("#8c8c8c");
+    expect(THEMES.blackwalker.light.tokens["dim2"]).toBe("#6b6b6b");
+  });
+
+  it("BW clair : danger et avertissement lisibles (4,5:1) sur blanc et sur carte", () => {
+    const t = THEMES.blackwalker.light.tokens as Record<string, string>;
+    for (const c of [t.danger!, t.warning!]) for (const bg of ["#ffffff", t.bg2!, t.card!]) expect(contrastRatio(c, bg)).toBeGreaterThanOrEqual(4.5);
   });
 
   it("contrastes lisibles : texte 4,5:1, secondaire 4,5:1, texte sur accent 4,5:1, secondaire discret 3:1", () => {
@@ -76,5 +95,42 @@ describe("thèmes : jeux de jetons", () => {
     expect(html).toContain("var(--o-accent-end, #22b8a0)");
     expect(html).toContain("var(--o-on-accent, #04211c)");
     expect(html).toContain("var(--o-success, #34D399)");
+  });
+
+  it("Button lit le rayon et l'erreur du thème (repli : valeurs d'avant)", () => {
+    const html = renderToStaticMarkup(<><Button>Plein</Button><Button variant="danger">Supprimer</Button></>);
+    expect(html).toContain("border-radius:var(--o-radius-lg, 12px)");
+    expect(html).toContain("var(--o-danger, #F43F5E)");
+    expect(html).not.toContain("rgba(244,63,94");
+  });
+
+  it("Text lit les polices du thème (affichage et texte), repli : valeurs d'avant", () => {
+    const html = renderToStaticMarkup(<><Text variant="display2">12</Text><Text variant="base">a</Text></>);
+    expect(html).toContain("var(--o-font-display, Space Grotesk)");
+    expect(html).toContain("var(--o-font-body, inherit)");
+  });
+
+  it("survol et focus des boutons contour et icône : jetons, plus de turquoise codé en dur", () => {
+    for (const variant of ["ghost", "icon", "card", "chip"] as const) {
+      const html = renderToStaticMarkup(<Reactive variant={variant}>x</Reactive>);
+      expect(html).toContain("var(--o-accent");
+      if (variant !== "chip") expect(html).toContain("var(--o-border-strong, #5eead488)");
+      expect(html.replace(/var\([^)]*\)/g, "")).not.toContain("#5eead4");
+    }
+    const ghost = renderToStaticMarkup(<Reactive variant="ghost">x</Reactive>);
+    expect(ghost).toContain("color: var(--o-txt, #5eead4)");
+  });
+
+  it("anneau de focus du bouton plein = accent, jamais currentColor", () => {
+    const html = renderToStaticMarkup(<Button>Plein</Button>);
+    expect(html).toMatch(/focus-visible \{ outline: 2px solid var\(--o-accent/);
+    expect(html).not.toContain("currentColor");
+  });
+
+  it("le souffle continu : absent du Button, réservé à no-preference ailleurs", () => {
+    expect(renderToStaticMarkup(<Button>Plein</Button>)).not.toContain("infinite");
+    const marketing = renderToStaticMarkup(<Reactive variant="primary">Go</Reactive>);
+    expect(marketing).toMatch(/@media \(prefers-reduced-motion: no-preference\) \{ \.[^ ]+ \{ animation: [^}]*infinite/);
+    expect(renderToStaticMarkup(<Reactive variant="primary" breathe={false}>Go</Reactive>)).not.toContain("infinite");
   });
 });

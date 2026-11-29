@@ -1,7 +1,7 @@
 // Tokens : introspectés depuis les objets réels, jamais recopiés.
 import { alpha, colors, fontSize, radius, semantic, shades, spacing, typography } from "../tokens";
 import { THEMES, THEME_TOKEN_NAMES, themeCss, themeVars } from "../themes";
-import { ACCENT, ACCENT_END, ACCENT_LIGHT, ON_TONE_DEEP, BG, BG2, BORDER, BORDER_STRONG, CARD, CARD_ELEVATED, ON_ACCENT, DIM, DIM2, FONT, MONO, TXT, rem } from "../web/theme";
+import { ACCENT, ACCENT_END, ACCENT_LIGHT, ON_TONE_DEEP, BG, BG2, BORDER, BORDER_STRONG, CARD, CARD_ELEVATED, ON_ACCENT, DIM, DIM2, FONT, FONT_BODY, FONT_DISPLAY, MONO, TXT, rem } from "../web/theme";
 import { useIsDesktop } from "../web/hooks";
 import { Text, type TextVariant } from "../web/Text";
 import { SwatchList } from "./live";
@@ -69,6 +69,8 @@ export const TOKENS_ENTRIES: CatalogEntrySourceInterface[] = [
   cssToken("CARD_ELEVATED", CARD_ELEVATED),
   cssToken("BORDER_STRONG", BORDER_STRONG),
   cssToken("ON_ACCENT", ON_ACCENT),
+  cssToken("FONT_DISPLAY", FONT_DISPLAY),
+  cssToken("FONT_BODY", FONT_BODY),
   cssToken("ACCENT_END", ACCENT_END),
   cssToken("ON_TONE_DEEP", ON_TONE_DEEP),
   { name: "THEME_TOKEN_NAMES", group: "tokens", kind: "constant", examples: () => [{ call: "THEME_TOKEN_NAMES.length", result: String(THEME_TOKEN_NAMES.length) }] },
