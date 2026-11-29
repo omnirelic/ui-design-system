@@ -136,7 +136,7 @@ describe("ConfirmDialog", () => {
     expect(onConfirm).toHaveBeenCalledTimes(1);
     act(() => { [...document.querySelectorAll("button")].find((b) => b.textContent === "Annuler")!.click(); });
     expect(onCancel).toHaveBeenCalledTimes(1);
-    act(() => { window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); });
+    act(() => { (document.activeElement ?? document.body).dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true })); });
     expect(onCancel.mock.calls.length).toBeGreaterThanOrEqual(2);
     const overlay = document.body.querySelector<HTMLElement>("div[style*='z-index']")!;
     expect(overlay.style.zIndex).toBe("1400");

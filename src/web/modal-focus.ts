@@ -21,6 +21,8 @@ export interface ModalFocusOptions {
   onEscape?: () => void;
   /** Élément qui avait le focus avant l'ouverture, si l'appelant l'a relevé plus tôt (un `autoFocus` d'enfant le prend avant l'effet). */
   opener?: HTMLElement | null;
+  /** Où rendre le focus quand l'élément d'origine a disparu de la page (bouton remplacé par l'action elle-même) ; sans lui, le focus tombe sur <body>. */
+  returnTo?: () => HTMLElement | null | undefined;
   /** Éléments frères à laisser actifs (ex. le fond cliquable qui ferme le menu). */
   keep?: (el: Element) => boolean;
 }
@@ -60,7 +62,9 @@ export function activateModalFocus(container: HTMLElement, opts: ModalFocusOptio
     doc.removeEventListener("keydown", onKey);
     marked.forEach(el => setInert(el, false));
     const a = doc.activeElement;
-    if (opener && opener.isConnected && (!a || a === doc.body || container.contains(a))) opener.focus({ preventScroll: true });
+    if (a && a !== doc.body && !container.contains(a)) return; // le focus a déjà été posé ailleurs : on ne le reprend pas
+    if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    else opts.returnTo?.()?.focus({ preventScroll: true });
   };
 }
 
