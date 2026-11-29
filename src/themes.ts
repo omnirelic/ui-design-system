@@ -1,4 +1,5 @@
 // Jeux de valeurs des thèmes d'espace (admin, vitrine) : un thème est une table de jetons `--o-*`, rien d'autre.
+// Le thème de chaque entreprise vit chez elle (Blackwalker : @blkwlkr/design-system) ; ici, seulement ceux du réseau.
 // Aucun composant n'est forké par thème ; la coque, les briques et les pastilles lisent seulement les variables.
 // Valeurs brutes (pas de `var()`), donc consommables aussi hors DOM ; `themeCss` les écrit en variables CSS.
 export const THEME_TOKEN_NAMES = [
@@ -39,30 +40,8 @@ const CUISINES_LIGHT: ThemeValuesInterface = {
   },
 };
 
-// Blackwalker : noir et blanc, valeurs de blkwlkr/web/bw.css. Succès = blanc (icône et libellé le portent) ; avertissement et erreur gardent leur teinte (celle du DS en sombre, assombrie en clair pour le contraste AA).
-const BW_FONTS = { display: "Cormorant Garamond", body: "Manrope" } as const;
-const BW_DARK: ThemeValuesInterface = {
-  scheme: "dark",
-  fonts: BW_FONTS,
-  radiusLg: 18,
-  tokens: {
-    bg: "#000000", bg2: "#0c0c0c", card: "#141414", "card-elevated": "#1c1c1c", border: "#262626", "border-strong": "#757575",
-    txt: "#ffffff", dim: "#a6a6a6", dim2: "#8c8c8c", info: "#a6a6a6", accent: "#ffffff", "accent-end": "#ffffff", "accent-light": "#ffffff12", "on-accent": "#000000", "on-tone": "#000000", success: "#ffffff",
-  },
-};
-const BW_LIGHT: ThemeValuesInterface = {
-  scheme: "light",
-  fonts: BW_FONTS,
-  radiusLg: 18,
-  tokens: {
-    bg: "#ffffff", bg2: "#f4f4f4", card: "#ececec", "card-elevated": "#e2e2e2", border: "#d9d9d9", "border-strong": "#858585",
-    txt: "#000000", dim: "#555555", dim2: "#6b6b6b", info: "#555555", danger: "#c81e3a", warning: "#9a5200", accent: "#000000", "accent-end": "#000000", "accent-light": "#00000010", "on-accent": "#ffffff", "on-tone": "#ffffff", success: "#000000",
-  },
-};
-
 export const THEMES = {
   cuisines: { id: "cuisines", dark: CUISINES_DARK, light: CUISINES_LIGHT },
-  blackwalker: { id: "blackwalker", dark: BW_DARK, light: BW_LIGHT },
 } as const satisfies Record<string, ThemeInterface>;
 export type ThemeId = keyof typeof THEMES;
 
