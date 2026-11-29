@@ -35,7 +35,7 @@ const CUISINES_LIGHT: ThemeValuesInterface = {
   scheme: "light",
   tokens: {
     bg: "#f6f6f3", bg2: "#ffffff", card: "#ffffff", "card-elevated": "#efefeb", border: "#d0d0c9", "border-strong": "#8a8a84",
-    txt: "#161616", dim: "#5b5b57", dim2: "#6b6b66", accent: "#008f3f", "on-accent": "#ffffff", "on-tone": "#ffffff", danger: "#d92d2d",
+    txt: "#161616", dim: "#5b5b57", dim2: "#6b6b66", accent: "#00803a", "on-accent": "#ffffff", "on-tone": "#ffffff", danger: "#d92d2d", success: "#00803a",
   },
 };
 
