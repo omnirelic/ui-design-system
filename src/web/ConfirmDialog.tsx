@@ -14,13 +14,15 @@ export type ConfirmDialogProps = {
   zIndex?: number;
   /** Bouton qui prend le focus à l'ouverture : Entrée l'active nativement. Rien par défaut. */
   initialFocus?: "confirm" | "cancel";
+  /** Où rendre le focus si le bouton qui a ouvert la confirmation a disparu (l'action le remplace). */
+  returnFocusTo?: () => HTMLElement | null | undefined;
   onConfirm: () => void;
   onCancel: () => void;
 };
 
-export function ConfirmDialog({ open, title, message, confirmLabel = "Confirmer", danger, loading, zIndex, initialFocus, onConfirm, onCancel }: ConfirmDialogProps) {
+export function ConfirmDialog({ open, title, message, confirmLabel = "Confirmer", danger, loading, zIndex, initialFocus, returnFocusTo, onConfirm, onCancel }: ConfirmDialogProps) {
   return (
-    <Modal open={open} onClose={onCancel} title={title} maxWidth={420} zIndex={zIndex}>
+    <Modal open={open} onClose={onCancel} title={title} maxWidth={420} zIndex={zIndex} returnFocusTo={returnFocusTo}>
       <p style={{ margin: 0, lineHeight: 1.6, fontFamily: FONT_UI, fontSize: rem(15), color: DIM }}>{message}</p>
       <div style={{ display: "flex", justifyContent: "flex-end", gap: rem(8), marginTop: rem(20), flexWrap: "wrap" }}>
         <ControlButton autoFocus={initialFocus === "cancel"} onClick={onCancel}>Annuler</ControlButton>
