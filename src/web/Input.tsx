@@ -1,6 +1,6 @@
 // Champ de saisie avec préfixe, suffixe et message d'erreur — repris de ui/Input.tsx de cuisines.cm (version améliorée), couleurs sur les jetons du thème.
 import { forwardRef, type InputHTMLAttributes, type ReactNode } from "react";
-import { DIM2, FONT, TXT } from "./theme";
+import { DIM2, FIELD_HEIGHT, FONT, TXT } from "./theme";
 import { useFieldA11y } from "./form-field-context";
 import { FIELD_BASE, FIELD_ERROR_STYLE, fieldDisabledStyle, fieldFocusStyle, useFieldFocus } from "./form-field-style";
 
@@ -18,7 +18,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({ e
   const invalid = !!error || !!a.ctx?.errorShown;
   return (
     <div style={{ position: "relative" }}>
-      <div style={{ ...FIELD_BASE, display: "flex", alignItems: "center", overflow: "hidden", ...fieldFocusStyle(f.focused, invalid), ...fieldDisabledStyle(rest.disabled) }}>
+      <div style={{ ...FIELD_BASE, display: "flex", alignItems: "center", overflow: "hidden", minHeight: FIELD_HEIGHT, ...fieldFocusStyle(f.focused, invalid), ...fieldDisabledStyle(rest.disabled) }}>
         {prefix && <span style={{ padding: "0 10px", color: DIM2, fontSize: FONT.caption, flexShrink: 0 }}>{prefix}</span>}
         <input
           ref={ref}

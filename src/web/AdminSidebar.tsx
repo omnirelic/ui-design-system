@@ -1,14 +1,15 @@
 // Menu de gauche (web/src/admin/AdminSidebar.tsx de Chez la Petite) : une seule liste de menus (un hub = une entrée), icône + libellé + pastille ; repliable sur grand écran,
 // hors-champ sous 900 px. La marque, l'identité de l'utilisateur et la déconnexion sont des données de l'application.
 import "./admin-shell-css";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import type { AdminRegistry } from "./admin-registry";
 import type { NavGroup } from "./admin-registry-types";
 import { Icon } from "./Icon";
 import { FloatingTooltip } from "./FloatingTooltip";
 import { ControlButton } from "./controls";
+import { activateModalFocus, setInert, useMediaQuery } from "./modal-focus";
 import { toneColor } from "./pastille-model";
-import { ACCENT, BORDER, DIM, MONO, rem } from "./theme";
+import { ACCENT, BORDER, DIM, FONT_UI, rem } from "./theme";
 
 export interface AdminSidebarProps {
   registry: AdminRegistry;
@@ -32,7 +33,7 @@ export interface AdminSidebarProps {
 /** Identité par défaut : rôle en capitales espacées + adresse tronquée (le superadmin de CLP a son propre emblème, à passer en `identity`). */
 export function SidebarIdentity({ role, email }: { role?: string; email?: string }) {
   return (
-    <div style={{ padding: `${rem(16)} ${rem(16)} 0`, fontFamily: MONO }}>
+    <div style={{ padding: `${rem(16)} ${rem(16)} 0`, fontFamily: FONT_UI }}>
       <div style={{ fontSize: rem(12), color: ACCENT, letterSpacing: "0.08em", marginBottom: 2 }}>{role?.toUpperCase()}</div>
       <div title={email} style={{ width: 0, minWidth: "100%", fontSize: rem(12), color: DIM, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{email}</div>
     </div>
@@ -40,6 +41,28 @@ export function SidebarIdentity({ role, email }: { role?: string; email?: string
 }
 
 export function AdminSidebar({ registry, navGroups, activeView, setView, brand, onHome, identity, logout, mobileOpen, onMobileClose, collapsed }: AdminSidebarProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const closeRef = useRef(onMobileClose);
+  closeRef.current = onMobileClose;
+  // Sous 900 px le menu est hors-champ : fermé, il est inerte (Tab n'y entre pas) ; ouvert, il est modal (piège du focus, Échap, retour du focus au bouton Menu).
+  const narrow = useMediaQuery("(max-width:900px)");
+  const modal = narrow && !!mobileOpen;
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || !narrow || mobileOpen) return;
+    setInert(el, true);
+    return () => setInert(el, false);
+  }, [narrow, mobileOpen]);
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || !modal) return;
+    return activateModalFocus(el, {
+      onEscape: () => closeRef.current?.(),
+      initialFocus: () => navRef.current?.querySelector<HTMLElement>("button"),
+      keep: sib => sib.classList.contains("omni-shell-backdrop"),
+    });
+  }, [modal]);
   const selectView = (v: string) => { setView(v); onMobileClose?.(); };
   const entries = navGroups.flatMap(g => registry.sidebarEntries(g.items)).filter(e => !e.hidden).sort((a, b) => registry.hubRank(a.key) - registry.hubRank(b.key));
   const brandNode = brand && (onHome
@@ -47,7 +70,8 @@ export function AdminSidebar({ registry, navGroups, activeView, setView, brand, 
     : <div style={{ display: "flex", alignItems: "center", gap: rem(10) }}>{brand}</div>);
 
   return (
-    <div className={`omni-shell-sidebar${mobileOpen ? " omni-shell-sidebar--open" : ""}${collapsed ? " omni-shell-sidebar--collapsed" : ""}`} style={{ fontFamily: MONO }}>
+    <div ref={rootRef} className={`omni-shell-sidebar${mobileOpen ? " omni-shell-sidebar--open" : ""}${collapsed ? " omni-shell-sidebar--collapsed" : ""}`} style={{ fontFamily: FONT_UI }}
+      role={modal ? "dialog" : undefined} aria-modal={modal ? true : undefined} aria-label={modal ? "Menu" : undefined}>
       <div style={{ padding: `${rem(20)} ${rem(16)} ${rem(14)}`, display: "flex", alignItems: "center", justifyContent: "space-between", gap: rem(10) }}>
         {brandNode}
         {onMobileClose && (
@@ -57,7 +81,7 @@ export function AdminSidebar({ registry, navGroups, activeView, setView, brand, 
         )}
       </div>
 
-      <nav aria-label="Menus de l'espace admin" className="omni-shell-nav" style={{ flex: 1, overflowY: "auto", padding: `${rem(4)} 0` }}>
+      <nav ref={navRef} aria-label="Menus de l'espace admin" className="omni-shell-nav" style={{ flex: 1, overflowY: "auto", padding: `${rem(4)} 0` }}>
         {entries.map(item => {
           const active = item.members.includes(activeView);
           return (

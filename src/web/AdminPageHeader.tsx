@@ -3,8 +3,7 @@
 import "./admin-shell-css";
 import type { ReactNode } from "react";
 import { useHubSwitcher, useInHub } from "./admin-hub-context";
-import { DIM, MONO, TXT, rem } from "./theme";
-import { typography } from "../tokens";
+import { DIM, FONT_TITLE, FONT_UI, TITLE_WEIGHT, TXT, rem } from "./theme";
 
 export interface AdminPageHeaderProps {
   title: ReactNode;
@@ -21,8 +20,8 @@ export function AdminPageHeader({ title, subtitle, actions }: AdminPageHeaderPro
     <header className="omni-shell-head">
       <div style={{ minWidth: 0, display: "flex", flexDirection: "column", gap: rem(4) }}>
         {switcher}
-        {!inHub && <h2 style={{ margin: 0, fontFamily: `${typography.fontDisplay}, sans-serif`, fontSize: rem(21), fontWeight: 300, color: TXT, lineHeight: 1.2 }}>{title}</h2>}
-        {subtitle && <div style={{ fontFamily: MONO, fontSize: rem(13.5), color: DIM }}>{subtitle}</div>}
+        {!inHub && <h2 style={{ margin: 0, fontFamily: FONT_TITLE, fontSize: rem(21), fontWeight: TITLE_WEIGHT, color: TXT, lineHeight: 1.2 }}>{title}</h2>}
+        {subtitle && <div style={{ fontFamily: FONT_UI, fontSize: rem(13.5), color: DIM }}>{subtitle}</div>}
       </div>
       {actions && <div style={{ display: "flex", gap: rem(8), alignItems: "center", flexWrap: "wrap" }}>{actions}</div>}
     </header>

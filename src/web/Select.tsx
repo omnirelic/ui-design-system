@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { createPortal } from "react-dom";
 import { Icon, type IconName } from "./Icon";
 import { Z, tint } from "./controls";
-import { ACCENT, BG, BORDER, CARD, DIM, MONO, TXT, rem } from "./theme";
+import { ACCENT, BG, BORDER, CARD, DIM, FIELD_HEIGHT, FONT_UI, TXT, rem } from "./theme";
 
 // Déclencheur, panneau et options : mêmes mesures que CLP ; les couleurs sont les jetons du thème (--o-*).
 // Feuille de CLP controls.css (anneau de focus au clavier, options plus hautes au doigt), posée une fois dans <head>.
@@ -163,9 +163,9 @@ export function Select({ options, value, onChange, ariaLabel, disabled, border =
         onClick={() => !disabled && setOpen(o => !o)}
         onKeyDown={e => { if (!disabled && !open && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); setOpen(true); } }}
         style={{
-          width: "100%", height, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "space-between", gap: icon ? 4 : 8,
+          width: "100%", height, minHeight: height || icon || bare || uiSize === "sm" ? undefined : FIELD_HEIGHT, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "space-between", gap: icon ? 4 : 8,
           background: bare ? (open ? tint(TXT, 5) : "transparent") : background, color: disabled ? DIM : text, border: bare ? "none" : `1px solid ${open ? accent : border}`, borderRadius: bare ? 0 : 8,
-          padding: icon ? `0 ${rem(8)}` : height ? "0 10px 0 12px" : `${padY}px 10px ${padY}px 12px`, fontFamily: MONO, fontSize,
+          padding: icon ? `0 ${rem(8)}` : height ? "0 10px 0 12px" : `${padY}px 10px ${padY}px 12px`, fontFamily: FONT_UI, fontSize,
           cursor: disabled ? "not-allowed" : "pointer", transition: "border-color 0.15s",
         }}
       >
@@ -183,10 +183,10 @@ export function Select({ options, value, onChange, ariaLabel, disabled, border =
           {searchable && (
             <div style={{ position: "sticky", top: 0, zIndex: 1, background: PANEL_BG, padding: 8, borderBottom: `1px solid ${border}` }}>
               <input autoFocus type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={searchPlaceholder} aria-label="Rechercher dans la liste"
-                style={{ width: "100%", boxSizing: "border-box", background: BG, color: TXT, border: `1px solid ${border}`, borderRadius: 6, padding: "8px 10px", fontFamily: MONO, fontSize, outline: "none" }} />
+                style={{ width: "100%", boxSizing: "border-box", background: BG, color: TXT, border: `1px solid ${border}`, borderRadius: 6, padding: "8px 10px", fontFamily: FONT_UI, fontSize, outline: "none" }} />
             </div>
           )}
-          {searchable && !ordered.some(o => !o.pinned) && <div style={{ padding: "10px 12px", color: DIM, fontFamily: MONO, fontSize }}>Aucun résultat</div>}
+          {searchable && !ordered.some(o => !o.pinned) && <div style={{ padding: "10px 12px", color: DIM, fontFamily: FONT_UI, fontSize }}>Aucun résultat</div>}
           {ordered.map(opt => {
             const isSelected = opt.value === value;
             return (
@@ -198,7 +198,7 @@ export function Select({ options, value, onChange, ariaLabel, disabled, border =
                 onClick={() => { if (opt.disabled) return; onChange(opt.value); setOpen(false); }}
                 style={{
                   display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8,
-                  padding: "10px 12px", fontFamily: MONO, fontSize,
+                  padding: "10px 12px", fontFamily: FONT_UI, fontSize,
                   color: opt.disabled ? DIM : isSelected ? accent : TXT, background: isSelected ? tint(accent, 11) : "transparent",
                   cursor: opt.disabled ? "not-allowed" : "pointer", opacity: opt.disabled ? 0.55 : 1, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
                 }}

@@ -2,7 +2,7 @@
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "./Icon";
 import { toneColor, type PastilleTone } from "./pastille-model";
-import { MONO, rem } from "./theme";
+import { FONT_UI, rem } from "./theme";
 import { tint } from "./controls";
 
 export type AlertType = "success" | "warning" | "error" | "info";
@@ -19,7 +19,7 @@ export function Alert({ type, message, onClose }: AlertProps) {
   const cfg = CONFIG[type];
   const color = toneColor(cfg.tone);
   return (
-    <div style={{ display: "flex", alignItems: "flex-start", gap: 10, background: tint(color, 9), border: `1px solid ${tint(color, 27)}`, borderRadius: 6, padding: "10px 14px", fontSize: rem(11), fontFamily: MONO, color }}>
+    <div style={{ display: "flex", alignItems: "flex-start", gap: 10, background: tint(color, 9), border: `1px solid ${tint(color, 27)}`, borderRadius: 6, padding: "10px 14px", fontSize: rem(11), fontFamily: FONT_UI, color }}>
       <span style={{ flexShrink: 0, display: "inline-flex", paddingTop: 1 }}><Icon name={cfg.icon} color="currentColor" weight="bold" size={15} /></span>
       <span style={{ flex: 1, lineHeight: 1.6 }}>{message}</span>
       {onClose && (

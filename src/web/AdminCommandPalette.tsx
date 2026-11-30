@@ -6,7 +6,7 @@ import { buildPaletteEntries, paletteKey, rankPalette, type PaletteEntry, type P
 import { Icon } from "./Icon";
 import { fieldFocusStyle, useFieldFocus } from "./field-focus";
 import { tint } from "./controls";
-import { ACCENT, BG2, BORDER, DIM, MONO, TXT, rem } from "./theme";
+import { ACCENT, BG2, BORDER, DIM, FONT_UI, TXT, rem } from "./theme";
 
 export interface AdminCommandPaletteProps {
   navGroups: NavGroup[];
@@ -83,7 +83,7 @@ export function AdminCommandPalette({ navGroups, setView, onSelectSetting, open,
 
   return (
     <div
-      style={{ position: "fixed", inset: 0, background: "color-mix(in srgb, black 82%, transparent)", zIndex: 300, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "12vh 24px 24px", fontFamily: MONO }}
+      style={{ position: "fixed", inset: 0, background: "color-mix(in srgb, black 82%, transparent)", zIndex: 300, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "12vh 24px 24px", fontFamily: FONT_UI }}
       onClick={() => onOpenChange(false)}
     >
       <div
@@ -96,7 +96,7 @@ export function AdminCommandPalette({ navGroups, setView, onSelectSetting, open,
             <input
               ref={inputRef} value={query} placeholder={placeholder}
               onChange={e => { setQuery(e.target.value); setSel(0); }} onKeyDown={onKeyDown} onFocus={focus.onFocus} onBlur={focus.onBlur}
-              style={{ width: "100%", minWidth: 0, boxSizing: "border-box", background: BG2, border: `1px solid ${BORDER}`, borderRadius: 4, outline: "none", transition: "border-color 0.15s ease, box-shadow 0.15s ease", ...fieldFocusStyle(focus.focused), color: TXT, fontSize: rem(13), fontFamily: MONO, padding: "9px 12px" }}
+              style={{ width: "100%", minWidth: 0, boxSizing: "border-box", background: BG2, border: `1px solid ${BORDER}`, borderRadius: 4, outline: "none", transition: "border-color 0.15s ease, box-shadow 0.15s ease", ...fieldFocusStyle(focus.focused), color: TXT, fontSize: rem(13), fontFamily: FONT_UI, padding: "9px 12px" }}
             />
           </div>
           <span style={{ ...BADGE, textTransform: "none", letterSpacing: 0 }}>ESC</span>

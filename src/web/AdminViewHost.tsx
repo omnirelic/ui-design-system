@@ -4,7 +4,7 @@ import { Suspense, type ReactNode } from "react";
 import type { AdminRegistry } from "./admin-registry";
 import { HubContext } from "./admin-hub-context";
 import { PageBreadcrumbs } from "./AdminBreadcrumbs";
-import { AdminHubRail, AdminHubTabs } from "./AdminHubTabs";
+import { AdminHubRail, AdminHubTabs, HUB_PANEL_ID, hubTabId } from "./AdminHubTabs";
 
 export interface AdminViewHostProps {
   registry: AdminRegistry;
@@ -21,13 +21,19 @@ export interface AdminViewHostProps {
 
 export function AdminViewHost({ registry, view, setView, canSee, badges, breadcrumbsVisible, fallback, children }: AdminViewHostProps) {
   const hub = registry.HUB_OF_VIEW[view];
+  // Le panneau n'existe que si la liste d'onglets est affichée (plus d'un onglet visible) : il est alors nommé par l'onglet actif.
+  const tabs = hub ? registry.hubTabEntries(hub, view, canSee) : [];
+  const activeTab = tabs.length > 1 ? tabs.find(t => t.active) : undefined;
+  const body = (
+    <AdminHubRail rail={hub ? registry.railOfView(hub, view, canSee) : null} view={view} setView={setView}>
+      <Suspense fallback={fallback ?? <div role="status" aria-live="polite" style={{ padding: 24, opacity: 0.6 }}>Chargement…</div>}>{children}</Suspense>
+    </AdminHubRail>
+  );
   return (
     <HubContext.Provider value={!!hub}>
       <PageBreadcrumbs crumbs={registry.crumbsFor(view)} visible={breadcrumbsVisible} />
       {hub && <AdminHubTabs registry={registry} hub={hub} view={view} canSee={canSee} setView={setView} badges={badges} />}
-      <AdminHubRail rail={hub ? registry.railOfView(hub, view, canSee) : null} view={view} setView={setView}>
-        <Suspense fallback={fallback ?? <div role="status" aria-live="polite" style={{ padding: 24, opacity: 0.6 }}>Chargement…</div>}>{children}</Suspense>
-      </AdminHubRail>
+      {activeTab ? <div role="tabpanel" id={HUB_PANEL_ID} aria-labelledby={hubTabId(activeTab.key)}>{body}</div> : body}
     </HubContext.Provider>
   );
 }

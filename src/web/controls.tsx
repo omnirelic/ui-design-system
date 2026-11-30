@@ -1,8 +1,8 @@
 // États des contrôles, UNE seule définition (CLP web/src/ui/controls.css : classes `.clp-btn*`) : hover, focus clavier, disabled.
 // Interne au paquet (non exporté) : Drawer, ConfirmDialog et CopyButton s'en servent comme CLP se sert de ActionButton / `.clp-btn`.
 // Couleurs = jetons du thème (var(--o-*) avec repli sur le jeton brut) ; tailles, paddings et durées identiques à CLP.
-import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from "react";
-import { ACCENT, BG, BG2, BORDER, CARD, DIM, MONO, TXT, rem } from "./theme";
+import { forwardRef, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from "react";
+import { ACCENT, BG, BG2, BORDER, CARD, DIM, FONT_UI, TXT, rem } from "./theme";
 import { Spinner } from "./Spinner";
 import { toneColor } from "./pastille-model";
 
@@ -18,7 +18,7 @@ export const tint = (color: string, pct: number): string => `color-mix(in srgb, 
 const DANGER = toneColor("danger");
 
 export const CONTROLS_CSS = `
-.omni-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.375rem;box-sizing:border-box;font-family:${MONO};line-height:1;letter-spacing:0.04em;border-radius:4px;cursor:pointer;outline:none;transition:background .15s ease,border-color .15s ease,color .15s ease,opacity .15s ease}
+.omni-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.375rem;box-sizing:border-box;font-family:${FONT_UI};line-height:1;letter-spacing:0.04em;border-radius:4px;cursor:pointer;outline:none;transition:background .15s ease,border-color .15s ease,color .15s ease,opacity .15s ease}
 .omni-btn:disabled{cursor:not-allowed;opacity:.45}
 .omni-btn:focus-visible{box-shadow:0 0 0 2px ${tint(ACCENT, 40)}}
 .omni-btn--ghost{background:transparent;color:${DIM};border:1px solid ${BORDER}}
@@ -64,12 +64,12 @@ export type ControlButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "
   style?: CSSProperties;
 };
 
-export function ControlButton({ variant = "ghost", size = "md", loading, icon, children, style, disabled, type = "button", className, ...rest }: ControlButtonProps) {
+export const ControlButton = forwardRef<HTMLButtonElement, ControlButtonProps>(function ControlButton({ variant = "ghost", size = "md", loading, icon, children, style, disabled, type = "button", className, ...rest }, ref) {
   const iconOnly = icon != null && children == null;
   const base: CSSProperties = size === "raw" ? {} : { ...SIZE[size], ...(iconOnly ? { padding: size === "sm" ? `${rem(4)} ${rem(6)}` : `${rem(6)} ${rem(8)}` } : null) };
   return (
-    <button type={type} disabled={disabled || loading} aria-busy={loading || undefined} className={`omni-btn omni-btn--${variant}${className ? ` ${className}` : ""}`} style={{ ...base, ...style }} {...rest}>
+    <button ref={ref} type={type} disabled={disabled || loading} aria-busy={loading || undefined} className={`omni-btn omni-btn--${variant}${className ? ` ${className}` : ""}`} style={{ ...base, ...style }} {...rest}>
       {loading ? <Spinner size={12} /> : icon}{children}
     </button>
   );
-}
+});

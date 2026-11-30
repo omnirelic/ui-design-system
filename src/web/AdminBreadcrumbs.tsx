@@ -2,9 +2,9 @@
 // CLP le masque partout (interrupteur BREADCRUMBS_VISIBLE = false) : ici `visible` vaut false par défaut, et le fil reste entier en dessous.
 import type { Crumb } from "./admin-registry-types";
 import { useAdminLink } from "./admin-link";
-import { DIM, MONO, TXT, rem } from "./theme";
+import { DIM, FONT_UI, TXT, rem } from "./theme";
 
-const caption = { fontFamily: MONO, fontSize: rem(12) } as const;
+const caption = { fontFamily: FONT_UI, fontSize: rem(12) } as const;
 
 export function AdminBreadcrumbs({ crumbs, visible = false }: { crumbs: Crumb[]; visible?: boolean }) {
   const LinkTo = useAdminLink();
