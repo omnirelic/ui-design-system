@@ -4,7 +4,6 @@
 // Écarts voulus avec CLP : les couleurs par défaut en dur de certaines icônes deviennent des TONS du thème (`tone`), jamais un hexadécimal ;
 // familles propres à l'admin ou au métier CLP non reprises (settings-, event-, bundle-, order-, glyphes de marque WhatsApp/Google/Apple,
 // res-intermediate = icône maison MeatCut, pay-momo et pay-for-me = Mobile Money abandonné). Aucun emoji.
-import type { Icon as PhIcon } from "@phosphor-icons/react";
 import {
   AddressBook, Airplane, Archive, Armchair, ArrowBendUpLeft, ArrowClockwise, ArrowCounterClockwise, ArrowLeft, ArrowRight,
   ArrowSquareOut, ArrowUp, ArrowsIn, ArrowsOut, Article, Backpack, Bank, Barbell, Basket, BatteryCharging, Bed, BeerStein, Bell,
@@ -22,10 +21,8 @@ import {
   UploadSimple, User, UserCircle, UserGear, Users, Vibrate, VideoCamera, Wallet, Warning, WarningCircle, WifiSlash, Wrench, X,
   XCircle,
 } from "@phosphor-icons/react";
-import type { PastilleTone } from "./pastille-model";
-
-/** Glyphe seul (hérite de currentColor, thématisable) ou glyphe avec un ton du thème par défaut. */
-export type IconEntry = PhIcon | { icon: PhIcon; tone: PastilleTone };
+import type { IconEntry } from "./IconView";
+export type { IconEntry };
 
 export const ICONS = {
   "nav-catalog": ListBullets,
