@@ -75,8 +75,8 @@ export const TOKENS_ENTRIES: CatalogEntrySourceInterface[] = [
   cssToken("ON_TONE_DEEP", ON_TONE_DEEP),
   { name: "THEME_TOKEN_NAMES", group: "tokens", kind: "constant", examples: () => [{ call: "THEME_TOKEN_NAMES.length", result: String(THEME_TOKEN_NAMES.length) }] },
   colorToken("THEMES", Object.fromEntries(Object.entries(THEMES).flatMap(([id, t]) => [[`${id} · bg`, t.dark.tokens.bg ?? ""], [`${id} · accent`, t.dark.tokens.accent ?? ""], [`${id} · card`, t.dark.tokens.card ?? ""]]))),
-  { name: "themeVars", group: "tokens", kind: "function", examples: () => [{ call: 'themeVars(THEMES.blackwalker.dark)["--o-accent"]', result: themeVars(THEMES.blackwalker.dark)["--o-accent"] ?? "" }] },
-  { name: "themeCss", group: "tokens", kind: "function", examples: () => [{ call: "themeCss(THEMES.blackwalker).split('\\n').length", result: String(themeCss(THEMES.blackwalker).split("\n").length) }] },
+  { name: "themeVars", group: "tokens", kind: "function", examples: () => [{ call: 'themeVars(THEMES.cuisines.dark)["--o-accent"]', result: themeVars(THEMES.cuisines.dark)["--o-accent"] ?? "" }] },
+  { name: "themeCss", group: "tokens", kind: "function", examples: () => [{ call: "themeCss(THEMES.cuisines).split('\\n').length", result: String(themeCss(THEMES.cuisines).split("\n").length) }] },
   { name: "MONO", group: "tokens", kind: "constant", render: () => <span style={{ fontFamily: MONO, fontSize: 18 }}>0123456789 · #0736</span> },
   {
     name: "Text",
